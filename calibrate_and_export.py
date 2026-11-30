@@ -4,9 +4,9 @@
    app's one photo per CatProfile; the score with the highest TPR at pairwise
    FPR <= --target-fpr (the same rule as the deployed refinement_v2 bundle).
 2. Test (only with --allow-test, and only once: refuses if a final test report
-   exists): full evaluate.py metrics on the 12 test cats + 44 decoys, and the
+   exists): full evaluate.py metrics on the test cats + decoys, and the
    calibrated threshold applied unchanged.
-3. Export (only with --allow-test): exports/<version>.pt (weights_only-loadable:
+3. Export (only with --allow-test): exports/<--version>.pt (weights_only-loadable:
    state_dict + metadata) and exports/<version>.json (same metadata, no weights),
    in the format of pawsadaan-ai-service/weights/.
 
@@ -52,6 +52,16 @@ def single_reference(evaluator: Evaluator, sim: np.ndarray) -> tuple[np.ndarray,
     return sim[:, columns], q_ids[:, None] == g_ids[columns][None, :]
 
 
+def best_of_k(evaluator: Evaluator, sim: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray]:
+    """(per query x cat: best similarity over the cat's first k gallery photos, same-cat mask)."""
+    q_ids = np.array([r["identity"] for r in evaluator.queries])
+    g_ids = np.array([r["identity"] for r in evaluator.gallery])
+    cats = np.unique(g_ids)
+    columns = {cat: np.flatnonzero(g_ids == cat)[:k] for cat in cats}
+    scores = np.stack([sim[:, columns[cat]].max(axis=1) for cat in cats], axis=1)
+    return scores, q_ids[:, None] == cats[None, :]
+
+
 def at_threshold(sim: np.ndarray, same: np.ndarray, threshold: float) -> dict:
     """Pairwise confusion counts plus per-report rates, for score >= threshold."""
     predicted = sim >= threshold
@@ -94,47 +104,76 @@ def main() -> None:
     parser.add_argument("--target-fpr", type=float, default=0.01)
     parser.add_argument("--allow-test", action="store_true",
                         help="evaluate the test split (once) and write the export bundle")
+    parser.add_argument("--version", default=MODEL_VERSION_BASE,
+                        help="export name / model_version_base (e.g. dinov2-vits14-arcface-pawsadaan-v2)")
+    parser.add_argument("--export-with-recorded-test", type=Path, nargs="+", metavar="RESULT_JSON",
+                        help="export WITHOUT running the test split again; embed these already-recorded "
+                             "test result files instead (for a model whose test run already happened)")
+    parser.add_argument("--profile-photos", type=int, default=5,
+                        help="photos per cat for the multi-photo (best-of-k) profile threshold")
     args = parser.parse_args()
     if args.checkpoint.name in BASELINES or not args.checkpoint.is_file():
         parser.error(f"checkpoint not found: {args.checkpoint}")
+    if args.allow_test and args.export_with_recorded_test:
+        parser.error("--allow-test and --export-with-recorded-test are mutually exclusive")
+    for path in args.export_with_recorded_test or []:
+        if not path.is_file():
+            parser.error(f"recorded test result not found: {path}")
+    exporting = args.allow_test or bool(args.export_with_recorded_test)
     run = args.checkpoint.resolve().parent.name
     test_report = RESULTS_DIR / f"final_test_{run}.json"
     if args.allow_test and test_report.exists():
         parser.error(f"{test_report.name} exists: the test split was already reported for this model")
+    if exporting and (EXPORT_DIR / f"{args.version}.pt").exists():
+        parser.error(f"exports/{args.version}.pt exists; pass a new --version (never overwrite an export)")
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model = load_model(str(args.checkpoint)).to(device)
     bundle = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
 
     validation = Evaluator("pawsadaan", "validation")
-    val_sim, val_same = single_reference(validation, validation.similarities(model, device))
+    val_full_sim = validation.similarities(model, device)
+    val_sim, val_same = single_reference(validation, val_full_sim)
     threshold = calibrate(val_sim, val_same, args.target_fpr)
     val_at = at_threshold(val_sim, val_same, threshold)
     print(f"threshold {threshold:.4f} (validation, one reference per cat, pairwise FPR <= "
           f"{args.target_fpr:g})\nvalidation at threshold: {json.dumps(val_at)}")
+    profile_sim, profile_same = best_of_k(validation, val_full_sim, args.profile_photos)
+    profile_threshold = calibrate(profile_sim, profile_same, args.target_fpr)
+    profile_at = at_threshold(profile_sim, profile_same, profile_threshold)
+    print(f"profile threshold {profile_threshold:.4f} (validation, best of up to {args.profile_photos} "
+          f"photos per cat)\nvalidation at profile threshold: {json.dumps(profile_at)}")
     parity = service_parity(model, validation.queries[:16])
     print(f"AI-service preprocessing parity (min cosine, 16 photos): {parity:.5f}")
     if parity < 0.999:
         raise RuntimeError("Service preprocessing differs from training preprocessing")
-    if not args.allow_test:
+    if not exporting:
         print("dry run: pass --allow-test to evaluate the test split once and export")
         return
 
-    model.to(device)
-    test = Evaluator("pawsadaan", "test")
-    test_full_sim = test.similarities(model, device)
-    test_metrics = evaluate(test_full_sim, test.queries, test.gallery)
-    test_sim, test_same = single_reference(test, test_full_sim)
-    test_at = at_threshold(test_sim, test_same, threshold)
-    print_table(f"{run} on pawsadaan TEST (reported once)", test_metrics)
-    print(f"test at validation threshold: {json.dumps(test_at)}")
+    if args.allow_test:
+        model.to(device)
+        test = Evaluator("pawsadaan", "test")
+        test_full_sim = test.similarities(model, device)
+        test_metrics = evaluate(test_full_sim, test.queries, test.gallery)
+        test_sim, test_same = single_reference(test, test_full_sim)
+        test_at = at_threshold(test_sim, test_same, threshold)
+        print_table(f"{run} on pawsadaan TEST (reported once)", test_metrics)
+        print(f"test at validation threshold: {json.dumps(test_at)}")
+        recorded_test = dict(split="test", note="reported once; nothing was tuned on it",
+                             at_threshold=test_at, all=test_metrics["all"],
+                             cross_session=test_metrics.get("cross_session"))
+    else:
+        recorded_test = dict(split="test", note="not re-run at export; see the recorded result files",
+                             recorded_results={path.name: json.loads(path.read_text(encoding="utf-8"))
+                                               for path in args.export_with_recorded_test})
 
     frozen = json.loads(FROZEN_RECORD.read_text(encoding="utf-8"))
     config = bundle["config"]
     settings = bundle["settings"]
     metadata = dict(
         format_version=1, architecture=ARCHITECTURE, dimensions=config["dimensions"],
-        preprocess=PREPROCESS, model_version_base=MODEL_VERSION_BASE,
+        preprocess=PREPROCESS, model_version_base=args.version,
         backbone=dict(timm_model="vit_small_patch14_dinov2.lvd142m", img_size=224,
                       num_classes=0, pooling="cls_token", feature_dimensions=384,
                       timm_version=str(timm.__version__), torch_version=str(torch.__version__)),
@@ -146,9 +185,15 @@ def main() -> None:
         calibration=dict(split="val", gallery="one reference per cat",
                          rule=f"Maximum TPR at pairwise FPR <= {args.target_fpr:g} on validation",
                          verification=val_at, service_preprocess_parity_min_cosine=parity),
-        test_metrics=dict(split="test", note="reported once; nothing was tuned on it",
-                          at_threshold=test_at, all=test_metrics["all"],
-                          cross_session=test_metrics.get("cross_session")),
+        # Best-of-k matching against a cat's photos scores higher than one comparison, so it
+        # needs its own threshold (the backend's AI_PROFILE_MATCH_THRESHOLD). match_threshold
+        # above stays the one-photo-vs-one-photo threshold (report vs report).
+        profile_match=dict(photos_per_cat=args.profile_photos, threshold=profile_threshold,
+                           split="val", rule=f"Maximum recall at cat-level false-match rate <= "
+                                             f"{args.target_fpr:g}; cat score = best of its first "
+                                             f"{args.profile_photos} gallery photos",
+                           verification=profile_at),
+        test_metrics=recorded_test,
         training=dict(stage="stage3 only (no Hello Street Cat pre-training)",
                       best_epoch=bundle["epoch"], loss="ArcFace s=30 m=0.3",
                       backbone_lr=settings["backbone_lr"], trainable_depth=config["trainable_depth"],
@@ -158,17 +203,19 @@ def main() -> None:
         created_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
     )
     EXPORT_DIR.mkdir(exist_ok=True)
-    weights_path = EXPORT_DIR / f"{MODEL_VERSION_BASE}.pt"
+    weights_path = EXPORT_DIR / f"{args.version}.pt"
     state_dict = {key: value.cpu() for key, value in bundle["state_dict"].items()}
     torch.save(dict(metadata, state_dict=state_dict), weights_path)
     torch.load(weights_path, map_location="cpu", weights_only=True)  # service loads it this way
     metadata["bundle_sha256"] = sha256_file(weights_path)
-    (EXPORT_DIR / f"{MODEL_VERSION_BASE}.json").write_text(
+    (EXPORT_DIR / f"{args.version}.json").write_text(
         json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-    test_report.write_text(json.dumps(dict(model=run, threshold=threshold, validation_at_threshold=val_at,
-                                           test_at_threshold=test_at, test_metrics=test_metrics),
-                                      indent=2) + "\n", encoding="utf-8")
-    print(f"-> {weights_path.relative_to(PROJECT_ROOT)} (+ .json), {test_report.relative_to(PROJECT_ROOT)}")
+    if args.allow_test:
+        test_report.write_text(json.dumps(dict(model=run, threshold=threshold, validation_at_threshold=val_at,
+                                               test_at_threshold=test_at, test_metrics=test_metrics),
+                                          indent=2) + "\n", encoding="utf-8")
+        print(f"-> {test_report.relative_to(PROJECT_ROOT)}")
+    print(f"-> {weights_path.relative_to(PROJECT_ROOT)} (+ .json), sha256 {metadata['bundle_sha256']}")
 
 
 if __name__ == "__main__":

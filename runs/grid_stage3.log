@@ -1,0 +1,288 @@
+{"backbone": "dinov2_vits14", "backbone_lr": 1e-05, "head_lr": 0.001, "weight_decay": 0.0001, "trainable_depth": 4, "epochs": 30, "warmup_epochs": 1, "p": 8, "k": 4, "arcface_scale": 30.0, "arcface_margin": 0.3, "supplemental": false, "seed": 42, "name": "stage3_dinov2_vits14_d4_lr1e-05", "train_photos": 932, "train_cats": 53, "steps_per_epoch": 29, "trainable_backbone_params": 7101696}
+epoch   1  loss 11.382  mAP 0.648  top1 0.948  AUC 0.965  TPR@1% 0.503  18.2s  *
+epoch   2  loss 6.257  mAP 0.740  top1 0.948  AUC 0.974  TPR@1% 0.648  19.7s  *
+epoch   3  loss 2.842  mAP 0.741  top1 0.969  AUC 0.961  TPR@1% 0.626  19.1s  *
+epoch   4  loss 1.123  mAP 0.779  top1 0.979  AUC 0.957  TPR@1% 0.610  18.1s  *
+epoch   5  loss 0.559  mAP 0.783  top1 0.969  AUC 0.968  TPR@1% 0.663  17.9s  *
+epoch   6  loss 0.308  mAP 0.780  top1 0.948  AUC 0.962  TPR@1% 0.701  16.1s
+epoch   7  loss 0.185  mAP 0.800  top1 0.958  AUC 0.979  TPR@1% 0.704  19.6s  *
+epoch   8  loss 0.131  mAP 0.804  top1 0.979  AUC 0.976  TPR@1% 0.699  19.3s  *
+epoch   9  loss 0.044  mAP 0.793  top1 0.948  AUC 0.969  TPR@1% 0.706  18.9s
+epoch  10  loss 0.063  mAP 0.795  top1 0.990  AUC 0.970  TPR@1% 0.723  16.2s
+epoch  11  loss 0.034  mAP 0.812  top1 0.958  AUC 0.973  TPR@1% 0.719  15.4s  *
+epoch  12  loss 0.017  mAP 0.801  top1 0.958  AUC 0.972  TPR@1% 0.723  16.9s
+epoch  13  loss 0.018  mAP 0.814  top1 0.958  AUC 0.981  TPR@1% 0.747  16.4s  *
+epoch  14  loss 0.014  mAP 0.797  top1 0.969  AUC 0.973  TPR@1% 0.707  15.8s
+epoch  15  loss 0.008  mAP 0.792  top1 0.958  AUC 0.975  TPR@1% 0.682  15.8s
+epoch  16  loss 0.006  mAP 0.808  top1 0.979  AUC 0.978  TPR@1% 0.704  14.9s
+epoch  17  loss 0.010  mAP 0.803  top1 0.969  AUC 0.976  TPR@1% 0.718  14.8s
+epoch  18  loss 0.005  mAP 0.806  top1 0.969  AUC 0.977  TPR@1% 0.732  14.8s
+epoch  19  loss 0.008  mAP 0.806  top1 0.958  AUC 0.975  TPR@1% 0.694  14.8s
+epoch  20  loss 0.003  mAP 0.807  top1 0.979  AUC 0.973  TPR@1% 0.712  14.8s
+epoch  21  loss 0.001  mAP 0.805  top1 0.979  AUC 0.972  TPR@1% 0.720  15.1s
+epoch  22  loss 0.003  mAP 0.805  top1 0.979  AUC 0.975  TPR@1% 0.727  15.1s
+epoch  23  loss 0.002  mAP 0.808  top1 0.979  AUC 0.974  TPR@1% 0.718  14.9s
+epoch  24  loss 0.002  mAP 0.805  top1 0.979  AUC 0.974  TPR@1% 0.714  15.5s
+epoch  25  loss 0.002  mAP 0.807  top1 0.979  AUC 0.972  TPR@1% 0.714  15.0s
+epoch  26  loss 0.001  mAP 0.806  top1 0.979  AUC 0.971  TPR@1% 0.712  15.0s
+epoch  27  loss 0.001  mAP 0.804  top1 0.979  AUC 0.968  TPR@1% 0.730  15.0s
+epoch  28  loss 0.002  mAP 0.806  top1 0.979  AUC 0.970  TPR@1% 0.719  14.9s
+epoch  29  loss 0.002  mAP 0.807  top1 0.979  AUC 0.970  TPR@1% 0.711  15.0s
+epoch  30  loss 0.001  mAP 0.806  top1 0.969  AUC 0.974  TPR@1% 0.717  15.4s
+stage3_dinov2_vits14_d4_lr1e-05 best epoch 13 -> pawsadaan_validation_stage3_dinov2_vits14_d4_lr1e-05.json
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                     96   0.958   1.000   0.814   0.747   0.981      0.719        0.750
+cross_session           15   0.867   1.000   0.474   0.227   0.940      0.133        0.267
+session_unknown         81   0.975   1.000   0.877   0.880   0.995      0.827        0.840
+{"backbone": "resnet50", "backbone_lr": 1e-05, "head_lr": 0.001, "weight_decay": 0.0001, "trainable_depth": 1, "epochs": 30, "warmup_epochs": 1, "p": 8, "k": 4, "arcface_scale": 30.0, "arcface_margin": 0.3, "supplemental": false, "seed": 42, "name": "stage3_resnet50_d1_lr1e-05", "train_photos": 932, "train_cats": 53, "steps_per_epoch": 29, "trainable_backbone_params": 14964736}
+epoch   1  loss 10.126  mAP 0.568  top1 0.917  AUC 0.939  TPR@1% 0.437  22.2s  *
+epoch   2  loss 3.987  mAP 0.632  top1 0.938  AUC 0.933  TPR@1% 0.486  13.9s  *
+epoch   3  loss 1.585  mAP 0.621  top1 0.927  AUC 0.924  TPR@1% 0.525  10.2s
+epoch   4  loss 0.729  mAP 0.648  top1 0.938  AUC 0.921  TPR@1% 0.557  9.9s  *
+epoch   5  loss 0.327  mAP 0.629  top1 0.927  AUC 0.919  TPR@1% 0.506  10.5s
+epoch   6  loss 0.245  mAP 0.641  top1 0.917  AUC 0.925  TPR@1% 0.522  11.5s
+epoch   7  loss 0.204  mAP 0.642  top1 0.917  AUC 0.922  TPR@1% 0.521  12.3s
+epoch   8  loss 0.173  mAP 0.640  top1 0.917  AUC 0.941  TPR@1% 0.543  15.4s
+epoch   9  loss 0.097  mAP 0.652  top1 0.938  AUC 0.935  TPR@1% 0.548  12.4s  *
+epoch  10  loss 0.075  mAP 0.652  top1 0.948  AUC 0.932  TPR@1% 0.541  10.3s  *
+epoch  11  loss 0.057  mAP 0.640  top1 0.906  AUC 0.925  TPR@1% 0.554  9.9s
+epoch  12  loss 0.042  mAP 0.635  top1 0.917  AUC 0.929  TPR@1% 0.541  9.8s
+epoch  13  loss 0.032  mAP 0.641  top1 0.917  AUC 0.936  TPR@1% 0.549  9.7s
+epoch  14  loss 0.020  mAP 0.651  top1 0.938  AUC 0.937  TPR@1% 0.542  9.6s
+epoch  15  loss 0.032  mAP 0.655  top1 0.938  AUC 0.943  TPR@1% 0.556  11.9s  *
+epoch  16  loss 0.018  mAP 0.649  top1 0.927  AUC 0.929  TPR@1% 0.562  14.1s
+epoch  17  loss 0.023  mAP 0.643  top1 0.917  AUC 0.932  TPR@1% 0.560  11.2s
+epoch  18  loss 0.023  mAP 0.646  top1 0.927  AUC 0.939  TPR@1% 0.570  10.3s
+epoch  19  loss 0.013  mAP 0.641  top1 0.917  AUC 0.936  TPR@1% 0.561  11.3s
+epoch  20  loss 0.007  mAP 0.644  top1 0.917  AUC 0.936  TPR@1% 0.567  11.0s
+epoch  21  loss 0.005  mAP 0.636  top1 0.906  AUC 0.930  TPR@1% 0.561  11.9s
+epoch  22  loss 0.010  mAP 0.640  top1 0.906  AUC 0.934  TPR@1% 0.568  11.7s
+epoch  23  loss 0.005  mAP 0.643  top1 0.917  AUC 0.933  TPR@1% 0.574  11.2s
+epoch  24  loss 0.008  mAP 0.646  top1 0.906  AUC 0.938  TPR@1% 0.579  11.1s
+epoch  25  loss 0.008  mAP 0.639  top1 0.906  AUC 0.931  TPR@1% 0.555  10.3s
+epoch  26  loss 0.008  mAP 0.642  top1 0.906  AUC 0.931  TPR@1% 0.567  10.0s
+epoch  27  loss 0.005  mAP 0.644  top1 0.906  AUC 0.933  TPR@1% 0.579  11.3s
+epoch  28  loss 0.010  mAP 0.641  top1 0.906  AUC 0.931  TPR@1% 0.562  11.0s
+epoch  29  loss 0.008  mAP 0.642  top1 0.906  AUC 0.932  TPR@1% 0.557  10.0s
+epoch  30  loss 0.013  mAP 0.645  top1 0.906  AUC 0.940  TPR@1% 0.579  10.1s
+stage3_resnet50_d1_lr1e-05 best epoch 15 -> pawsadaan_validation_stage3_resnet50_d1_lr1e-05.json
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                     96   0.938   1.000   0.655   0.556   0.943      0.562        0.521
+cross_session           15   0.867   1.000   0.315   0.178   0.843      0.267        0.133
+session_unknown         81   0.951   1.000   0.719   0.637   0.973      0.617        0.556
+{"backbone": "dinov2_vits14", "backbone_lr": 3e-05, "head_lr": 0.001, "weight_decay": 0.0001, "trainable_depth": 4, "epochs": 30, "warmup_epochs": 1, "p": 8, "k": 4, "arcface_scale": 30.0, "arcface_margin": 0.3, "supplemental": false, "seed": 42, "name": "stage3_dinov2_vits14_d4_lr3e-05", "train_photos": 932, "train_cats": 53, "steps_per_epoch": 29, "trainable_backbone_params": 7101696}
+epoch   1  loss 11.083  mAP 0.669  top1 0.958  AUC 0.964  TPR@1% 0.538  15.5s  *
+epoch   2  loss 5.815  mAP 0.753  top1 0.969  AUC 0.967  TPR@1% 0.636  15.4s  *
+epoch   3  loss 2.281  mAP 0.775  top1 0.969  AUC 0.972  TPR@1% 0.695  15.4s  *
+epoch   4  loss 0.949  mAP 0.771  top1 0.979  AUC 0.960  TPR@1% 0.669  15.7s
+epoch   5  loss 0.439  mAP 0.778  top1 0.958  AUC 0.981  TPR@1% 0.690  15.3s  *
+epoch   6  loss 0.276  mAP 0.776  top1 0.979  AUC 0.946  TPR@1% 0.699  15.1s
+epoch   7  loss 0.170  mAP 0.794  top1 0.969  AUC 0.967  TPR@1% 0.668  14.8s  *
+epoch   8  loss 0.119  mAP 0.793  top1 0.979  AUC 0.946  TPR@1% 0.717  15.0s
+epoch   9  loss 0.084  mAP 0.797  top1 0.979  AUC 0.978  TPR@1% 0.685  14.9s  *
+epoch  10  loss 0.051  mAP 0.795  top1 0.979  AUC 0.966  TPR@1% 0.718  14.9s
+epoch  11  loss 0.035  mAP 0.816  top1 0.958  AUC 0.982  TPR@1% 0.698  15.0s  *
+epoch  12  loss 0.007  mAP 0.795  top1 0.948  AUC 0.974  TPR@1% 0.729  14.9s
+epoch  13  loss 0.010  mAP 0.821  top1 0.979  AUC 0.986  TPR@1% 0.766  14.9s  *
+epoch  14  loss 0.010  mAP 0.800  top1 0.979  AUC 0.973  TPR@1% 0.725  15.0s
+epoch  15  loss 0.004  mAP 0.784  top1 0.948  AUC 0.973  TPR@1% 0.712  15.9s
+epoch  16  loss 0.008  mAP 0.800  top1 0.979  AUC 0.952  TPR@1% 0.734  15.4s
+epoch  17  loss 0.006  mAP 0.794  top1 0.969  AUC 0.957  TPR@1% 0.738  14.9s
+epoch  18  loss 0.003  mAP 0.798  top1 0.979  AUC 0.974  TPR@1% 0.743  15.1s
+epoch  19  loss 0.002  mAP 0.798  top1 0.979  AUC 0.964  TPR@1% 0.733  15.6s
+epoch  20  loss 0.001  mAP 0.800  top1 0.979  AUC 0.966  TPR@1% 0.732  15.2s
+epoch  21  loss 0.001  mAP 0.799  top1 0.979  AUC 0.969  TPR@1% 0.731  15.3s
+epoch  22  loss 0.001  mAP 0.798  top1 0.979  AUC 0.969  TPR@1% 0.731  15.2s
+epoch  23  loss 0.003  mAP 0.800  top1 0.979  AUC 0.963  TPR@1% 0.737  15.5s
+epoch  24  loss 0.000  mAP 0.799  top1 0.979  AUC 0.965  TPR@1% 0.734  15.3s
+epoch  25  loss 0.000  mAP 0.798  top1 0.979  AUC 0.964  TPR@1% 0.726  15.5s
+epoch  26  loss 0.000  mAP 0.799  top1 0.979  AUC 0.960  TPR@1% 0.721  15.7s
+epoch  27  loss 0.001  mAP 0.798  top1 0.979  AUC 0.959  TPR@1% 0.744  19.2s
+epoch  28  loss 0.001  mAP 0.798  top1 0.979  AUC 0.959  TPR@1% 0.732  18.8s
+epoch  29  loss 0.003  mAP 0.798  top1 0.979  AUC 0.962  TPR@1% 0.729  17.9s
+epoch  30  loss 0.000  mAP 0.798  top1 0.979  AUC 0.965  TPR@1% 0.734  17.4s
+stage3_dinov2_vits14_d4_lr3e-05 best epoch 13 -> pawsadaan_validation_stage3_dinov2_vits14_d4_lr3e-05.json
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                     96   0.979   1.000   0.821   0.766   0.986      0.750        0.740
+cross_session           15   1.000   1.000   0.509   0.252   0.954      0.200        0.200
+session_unknown         81   0.975   1.000   0.879   0.892   0.995      0.852        0.802
+{"backbone": "resnet50", "backbone_lr": 3e-05, "head_lr": 0.001, "weight_decay": 0.0001, "trainable_depth": 1, "epochs": 30, "warmup_epochs": 1, "p": 8, "k": 4, "arcface_scale": 30.0, "arcface_margin": 0.3, "supplemental": false, "seed": 42, "name": "stage3_resnet50_d1_lr3e-05", "train_photos": 932, "train_cats": 53, "steps_per_epoch": 29, "trainable_backbone_params": 14964736}
+epoch   1  loss 10.037  mAP 0.588  top1 0.906  AUC 0.941  TPR@1% 0.460  10.3s  *
+epoch   2  loss 3.680  mAP 0.660  top1 0.969  AUC 0.936  TPR@1% 0.535  9.8s  *
+epoch   3  loss 1.343  mAP 0.636  top1 0.938  AUC 0.922  TPR@1% 0.532  10.5s
+epoch   4  loss 0.584  mAP 0.653  top1 0.927  AUC 0.923  TPR@1% 0.566  11.1s
+epoch   5  loss 0.267  mAP 0.623  top1 0.938  AUC 0.910  TPR@1% 0.506  11.3s
+epoch   6  loss 0.202  mAP 0.645  top1 0.927  AUC 0.926  TPR@1% 0.538  10.5s
+epoch   7  loss 0.179  mAP 0.645  top1 0.906  AUC 0.928  TPR@1% 0.527  10.0s
+epoch   8  loss 0.140  mAP 0.648  top1 0.896  AUC 0.952  TPR@1% 0.567  9.8s
+epoch   9  loss 0.069  mAP 0.654  top1 0.885  AUC 0.932  TPR@1% 0.574  10.7s
+epoch  10  loss 0.067  mAP 0.653  top1 0.927  AUC 0.925  TPR@1% 0.579  9.9s
+epoch  11  loss 0.042  mAP 0.641  top1 0.938  AUC 0.917  TPR@1% 0.568  9.8s
+epoch  12  loss 0.031  mAP 0.629  top1 0.938  AUC 0.918  TPR@1% 0.531  11.2s
+epoch  13  loss 0.021  mAP 0.633  top1 0.896  AUC 0.921  TPR@1% 0.556  10.2s
+epoch  14  loss 0.017  mAP 0.636  top1 0.906  AUC 0.923  TPR@1% 0.547  10.1s
+epoch  15  loss 0.017  mAP 0.647  top1 0.896  AUC 0.940  TPR@1% 0.573  10.5s
+epoch  16  loss 0.025  mAP 0.643  top1 0.917  AUC 0.927  TPR@1% 0.541  10.8s
+epoch  17  loss 0.012  mAP 0.645  top1 0.896  AUC 0.936  TPR@1% 0.541  12.4s
+epoch  18  loss 0.021  mAP 0.644  top1 0.896  AUC 0.940  TPR@1% 0.552  9.9s
+epoch  19  loss 0.015  mAP 0.641  top1 0.917  AUC 0.930  TPR@1% 0.548  9.9s
+epoch  20  loss 0.005  mAP 0.646  top1 0.917  AUC 0.935  TPR@1% 0.552  9.8s
+epoch  21  loss 0.004  mAP 0.641  top1 0.917  AUC 0.931  TPR@1% 0.544  9.6s
+epoch  22  loss 0.005  mAP 0.642  top1 0.917  AUC 0.935  TPR@1% 0.554  9.6s
+epoch  23  loss 0.003  mAP 0.641  top1 0.906  AUC 0.932  TPR@1% 0.558  9.6s
+epoch  24  loss 0.005  mAP 0.646  top1 0.917  AUC 0.939  TPR@1% 0.561  9.6s
+epoch  25  loss 0.004  mAP 0.644  top1 0.906  AUC 0.930  TPR@1% 0.548  9.6s
+epoch  26  loss 0.008  mAP 0.640  top1 0.896  AUC 0.928  TPR@1% 0.557  9.6s
+epoch  27  loss 0.002  mAP 0.646  top1 0.917  AUC 0.934  TPR@1% 0.564  9.6s
+epoch  28  loss 0.012  mAP 0.642  top1 0.927  AUC 0.931  TPR@1% 0.548  9.7s
+epoch  29  loss 0.006  mAP 0.642  top1 0.906  AUC 0.931  TPR@1% 0.563  9.6s
+epoch  30  loss 0.009  mAP 0.642  top1 0.906  AUC 0.939  TPR@1% 0.560  9.6s
+stage3_resnet50_d1_lr3e-05 best epoch 2 -> pawsadaan_validation_stage3_resnet50_d1_lr3e-05.json
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                     96   0.969   1.000   0.660   0.535   0.936      0.583        0.490
+cross_session           15   1.000   1.000   0.346   0.209   0.823      0.267        0.133
+session_unknown         81   0.963   1.000   0.718   0.597   0.976      0.642        0.556
+{"backbone": "dinov2_vits14", "backbone_lr": 0.0001, "head_lr": 0.001, "weight_decay": 0.0001, "trainable_depth": 4, "epochs": 30, "warmup_epochs": 1, "p": 8, "k": 4, "arcface_scale": 30.0, "arcface_margin": 0.3, "supplemental": false, "seed": 42, "name": "stage3_dinov2_vits14_d4_lr0.0001", "train_photos": 932, "train_cats": 53, "steps_per_epoch": 29, "trainable_backbone_params": 7101696}
+epoch   1  loss 10.485  mAP 0.673  top1 0.948  AUC 0.967  TPR@1% 0.579  15.2s  *
+epoch   2  loss 5.748  mAP 0.699  top1 0.885  AUC 0.962  TPR@1% 0.480  14.7s  *
+epoch   3  loss 2.353  mAP 0.727  top1 0.927  AUC 0.959  TPR@1% 0.567  14.8s  *
+epoch   4  loss 1.144  mAP 0.764  top1 0.948  AUC 0.975  TPR@1% 0.661  14.8s  *
+epoch   5  loss 0.746  mAP 0.724  top1 0.948  AUC 0.961  TPR@1% 0.534  14.8s
+epoch   6  loss 0.470  mAP 0.729  top1 0.979  AUC 0.944  TPR@1% 0.621  14.9s
+epoch   7  loss 0.352  mAP 0.723  top1 0.927  AUC 0.965  TPR@1% 0.601  14.8s
+epoch   8  loss 0.271  mAP 0.758  top1 0.917  AUC 0.966  TPR@1% 0.680  14.8s
+epoch   9  loss 0.146  mAP 0.738  top1 0.948  AUC 0.964  TPR@1% 0.588  14.8s
+epoch  10  loss 0.177  mAP 0.749  top1 0.927  AUC 0.933  TPR@1% 0.581  14.8s
+epoch  11  loss 0.139  mAP 0.706  top1 0.938  AUC 0.954  TPR@1% 0.643  14.8s
+epoch  12  loss 0.089  mAP 0.720  top1 0.917  AUC 0.965  TPR@1% 0.621  14.8s
+epoch  13  loss 0.076  mAP 0.748  top1 0.927  AUC 0.957  TPR@1% 0.680  16.0s
+epoch  14  loss 0.034  mAP 0.785  top1 0.958  AUC 0.980  TPR@1% 0.699  17.3s  *
+epoch  15  loss 0.017  mAP 0.771  top1 0.948  AUC 0.961  TPR@1% 0.625  15.7s
+epoch  16  loss 0.006  mAP 0.791  top1 0.958  AUC 0.977  TPR@1% 0.743  15.5s  *
+epoch  17  loss 0.004  mAP 0.772  top1 0.948  AUC 0.973  TPR@1% 0.734  17.2s
+epoch  18  loss 0.001  mAP 0.792  top1 0.958  AUC 0.975  TPR@1% 0.764  16.5s  *
+epoch  19  loss 0.004  mAP 0.781  top1 0.948  AUC 0.972  TPR@1% 0.732  16.4s
+epoch  20  loss 0.003  mAP 0.786  top1 0.948  AUC 0.976  TPR@1% 0.723  16.4s
+epoch  21  loss 0.001  mAP 0.782  top1 0.938  AUC 0.972  TPR@1% 0.717  16.4s
+epoch  22  loss 0.000  mAP 0.784  top1 0.938  AUC 0.973  TPR@1% 0.731  16.2s
+epoch  23  loss 0.000  mAP 0.788  top1 0.938  AUC 0.974  TPR@1% 0.734  17.5s
+epoch  24  loss 0.000  mAP 0.789  top1 0.948  AUC 0.976  TPR@1% 0.730  16.4s
+epoch  25  loss 0.000  mAP 0.789  top1 0.948  AUC 0.973  TPR@1% 0.729  16.2s
+epoch  26  loss 0.000  mAP 0.787  top1 0.938  AUC 0.972  TPR@1% 0.723  16.3s
+epoch  27  loss 0.001  mAP 0.791  top1 0.958  AUC 0.973  TPR@1% 0.741  16.3s
+epoch  28  loss 0.000  mAP 0.789  top1 0.938  AUC 0.974  TPR@1% 0.731  16.3s
+epoch  29  loss 0.000  mAP 0.791  top1 0.958  AUC 0.975  TPR@1% 0.730  16.4s
+epoch  30  loss 0.001  mAP 0.790  top1 0.948  AUC 0.975  TPR@1% 0.724  16.8s
+stage3_dinov2_vits14_d4_lr0.0001 best epoch 18 -> pawsadaan_validation_stage3_dinov2_vits14_d4_lr0.0001.json
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                     96   0.958   1.000   0.792   0.764   0.975      0.771        0.802
+cross_session           15   0.933   1.000   0.449   0.282   0.899      0.267        0.400
+session_unknown         81   0.963   1.000   0.856   0.882   0.994      0.864        0.876
+{"backbone": "resnet50", "backbone_lr": 0.0001, "head_lr": 0.001, "weight_decay": 0.0001, "trainable_depth": 1, "epochs": 30, "warmup_epochs": 1, "p": 8, "k": 4, "arcface_scale": 30.0, "arcface_margin": 0.3, "supplemental": false, "seed": 42, "name": "stage3_resnet50_d1_lr0.0001", "train_photos": 932, "train_cats": 53, "steps_per_epoch": 29, "trainable_backbone_params": 14964736}
+epoch   1  loss 9.835  mAP 0.620  top1 0.917  AUC 0.941  TPR@1% 0.496  10.4s  *
+epoch   2  loss 3.522  mAP 0.669  top1 0.948  AUC 0.938  TPR@1% 0.567  10.4s  *
+epoch   3  loss 1.270  mAP 0.649  top1 0.958  AUC 0.916  TPR@1% 0.573  9.9s
+epoch   4  loss 0.703  mAP 0.663  top1 0.969  AUC 0.929  TPR@1% 0.590  9.8s
+epoch   5  loss 0.325  mAP 0.677  top1 0.948  AUC 0.950  TPR@1% 0.622  10.0s  *
+epoch   6  loss 0.235  mAP 0.680  top1 0.969  AUC 0.940  TPR@1% 0.622  10.0s  *
+epoch   7  loss 0.231  mAP 0.691  top1 0.969  AUC 0.955  TPR@1% 0.616  9.8s  *
+epoch   8  loss 0.138  mAP 0.655  top1 0.906  AUC 0.947  TPR@1% 0.573  9.9s
+epoch   9  loss 0.086  mAP 0.665  top1 0.917  AUC 0.918  TPR@1% 0.579  9.9s
+epoch  10  loss 0.061  mAP 0.629  top1 0.854  AUC 0.945  TPR@1% 0.550  9.8s
+epoch  11  loss 0.083  mAP 0.653  top1 0.927  AUC 0.932  TPR@1% 0.569  9.8s
+epoch  12  loss 0.068  mAP 0.673  top1 0.917  AUC 0.946  TPR@1% 0.609  9.8s
+epoch  13  loss 0.029  mAP 0.673  top1 0.875  AUC 0.957  TPR@1% 0.627  9.8s
+epoch  14  loss 0.029  mAP 0.665  top1 0.917  AUC 0.946  TPR@1% 0.579  11.2s
+epoch  15  loss 0.023  mAP 0.682  top1 0.917  AUC 0.956  TPR@1% 0.616  11.2s
+epoch  16  loss 0.020  mAP 0.669  top1 0.917  AUC 0.944  TPR@1% 0.576  11.9s
+epoch  17  loss 0.009  mAP 0.671  top1 0.917  AUC 0.944  TPR@1% 0.579  11.9s
+epoch  18  loss 0.005  mAP 0.677  top1 0.906  AUC 0.952  TPR@1% 0.592  10.9s
+epoch  19  loss 0.009  mAP 0.684  top1 0.938  AUC 0.953  TPR@1% 0.587  11.0s
+epoch  20  loss 0.006  mAP 0.683  top1 0.938  AUC 0.953  TPR@1% 0.608  10.9s
+epoch  21  loss 0.007  mAP 0.674  top1 0.938  AUC 0.940  TPR@1% 0.590  10.1s
+epoch  22  loss 0.004  mAP 0.679  top1 0.948  AUC 0.947  TPR@1% 0.609  10.6s
+epoch  23  loss 0.001  mAP 0.679  top1 0.948  AUC 0.945  TPR@1% 0.603  10.1s
+epoch  24  loss 0.002  mAP 0.683  top1 0.948  AUC 0.952  TPR@1% 0.610  10.2s
+epoch  25  loss 0.002  mAP 0.678  top1 0.948  AUC 0.945  TPR@1% 0.595  9.8s
+epoch  26  loss 0.006  mAP 0.676  top1 0.938  AUC 0.941  TPR@1% 0.608  10.1s
+epoch  27  loss 0.001  mAP 0.678  top1 0.938  AUC 0.946  TPR@1% 0.616  10.0s
+epoch  28  loss 0.002  mAP 0.678  top1 0.938  AUC 0.944  TPR@1% 0.603  9.9s
+epoch  29  loss 0.002  mAP 0.678  top1 0.948  AUC 0.942  TPR@1% 0.613  9.8s
+epoch  30  loss 0.002  mAP 0.681  top1 0.948  AUC 0.951  TPR@1% 0.605  9.8s
+stage3_resnet50_d1_lr0.0001 best epoch 7 -> pawsadaan_validation_stage3_resnet50_d1_lr0.0001.json
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                     96   0.969   1.000   0.691   0.616   0.955      0.615        0.625
+cross_session           15   1.000   1.000   0.312   0.178   0.878      0.200        0.000
+session_unknown         81   0.963   1.000   0.760   0.709   0.981      0.691        0.741
+{"backbone": "dinov2_vits14", "backbone_lr": 0.0003, "head_lr": 0.001, "weight_decay": 0.0001, "trainable_depth": 4, "epochs": 30, "warmup_epochs": 1, "p": 8, "k": 4, "arcface_scale": 30.0, "arcface_margin": 0.3, "supplemental": false, "seed": 42, "name": "stage3_dinov2_vits14_d4_lr0.0003", "train_photos": 932, "train_cats": 53, "steps_per_epoch": 29, "trainable_backbone_params": 7101696}
+epoch   1  loss 10.340  mAP 0.642  top1 0.906  AUC 0.933  TPR@1% 0.501  15.7s  *
+epoch   2  loss 7.225  mAP 0.580  top1 0.875  AUC 0.915  TPR@1% 0.396  15.1s
+epoch   3  loss 4.548  mAP 0.624  top1 0.958  AUC 0.940  TPR@1% 0.485  15.7s
+epoch   4  loss 2.761  mAP 0.664  top1 0.917  AUC 0.950  TPR@1% 0.534  16.3s  *
+epoch   5  loss 2.170  mAP 0.655  top1 0.896  AUC 0.939  TPR@1% 0.548  15.4s
+epoch   6  loss 1.212  mAP 0.690  top1 0.927  AUC 0.960  TPR@1% 0.605  16.1s  *
+epoch   7  loss 0.994  mAP 0.690  top1 0.896  AUC 0.951  TPR@1% 0.586  15.5s  *
+epoch   8  loss 0.682  mAP 0.680  top1 0.938  AUC 0.933  TPR@1% 0.554  15.4s
+epoch   9  loss 0.470  mAP 0.677  top1 0.917  AUC 0.944  TPR@1% 0.552  15.7s
+epoch  10  loss 0.445  mAP 0.728  top1 0.938  AUC 0.971  TPR@1% 0.639  15.6s  *
+epoch  11  loss 0.303  mAP 0.681  top1 0.896  AUC 0.930  TPR@1% 0.548  14.9s
+epoch  12  loss 0.198  mAP 0.676  top1 0.885  AUC 0.935  TPR@1% 0.580  16.4s
+epoch  13  loss 0.158  mAP 0.677  top1 0.875  AUC 0.967  TPR@1% 0.600  16.2s
+epoch  14  loss 0.107  mAP 0.695  top1 0.927  AUC 0.949  TPR@1% 0.640  15.2s
+epoch  15  loss 0.059  mAP 0.716  top1 0.844  AUC 0.958  TPR@1% 0.576  15.1s
+epoch  16  loss 0.044  mAP 0.738  top1 0.927  AUC 0.973  TPR@1% 0.694  15.7s  *
+epoch  17  loss 0.024  mAP 0.725  top1 0.906  AUC 0.975  TPR@1% 0.656  15.1s
+epoch  18  loss 0.016  mAP 0.710  top1 0.906  AUC 0.965  TPR@1% 0.632  15.7s
+epoch  19  loss 0.007  mAP 0.718  top1 0.917  AUC 0.959  TPR@1% 0.632  15.1s
+epoch  20  loss 0.019  mAP 0.734  top1 0.917  AUC 0.962  TPR@1% 0.682  15.1s
+epoch  21  loss 0.003  mAP 0.739  top1 0.917  AUC 0.952  TPR@1% 0.662  15.1s  *
+epoch  22  loss 0.007  mAP 0.748  top1 0.927  AUC 0.966  TPR@1% 0.690  14.9s  *
+epoch  23  loss 0.003  mAP 0.746  top1 0.917  AUC 0.965  TPR@1% 0.699  15.0s
+epoch  24  loss 0.008  mAP 0.748  top1 0.927  AUC 0.967  TPR@1% 0.687  14.9s
+epoch  25  loss 0.002  mAP 0.743  top1 0.938  AUC 0.964  TPR@1% 0.681  14.9s
+epoch  26  loss 0.002  mAP 0.746  top1 0.938  AUC 0.960  TPR@1% 0.685  14.9s
+epoch  27  loss 0.001  mAP 0.744  top1 0.938  AUC 0.964  TPR@1% 0.697  15.0s
+epoch  28  loss 0.002  mAP 0.744  top1 0.927  AUC 0.962  TPR@1% 0.680  14.9s
+epoch  29  loss 0.002  mAP 0.747  top1 0.927  AUC 0.964  TPR@1% 0.685  14.9s
+epoch  30  loss 0.004  mAP 0.744  top1 0.927  AUC 0.967  TPR@1% 0.691  14.9s
+stage3_dinov2_vits14_d4_lr0.0003 best epoch 22 -> pawsadaan_validation_stage3_dinov2_vits14_d4_lr0.0003.json
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                     96   0.927   1.000   0.748   0.690   0.966      0.708        0.615
+cross_session           15   1.000   1.000   0.456   0.258   0.861      0.533        0.400
+session_unknown         81   0.914   1.000   0.802   0.794   0.991      0.741        0.679
+{"backbone": "resnet50", "backbone_lr": 0.0003, "head_lr": 0.001, "weight_decay": 0.0001, "trainable_depth": 1, "epochs": 30, "warmup_epochs": 1, "p": 8, "k": 4, "arcface_scale": 30.0, "arcface_margin": 0.3, "supplemental": false, "seed": 42, "name": "stage3_resnet50_d1_lr0.0003", "train_photos": 932, "train_cats": 53, "steps_per_epoch": 29, "trainable_backbone_params": 14964736}
+epoch   1  loss 9.634  mAP 0.630  top1 0.938  AUC 0.912  TPR@1% 0.543  10.0s  *
+epoch   2  loss 3.852  mAP 0.668  top1 0.958  AUC 0.944  TPR@1% 0.550  9.7s  *
+epoch   3  loss 1.662  mAP 0.695  top1 0.969  AUC 0.924  TPR@1% 0.623  9.8s  *
+epoch   4  loss 0.911  mAP 0.669  top1 0.948  AUC 0.913  TPR@1% 0.595  9.7s
+epoch   5  loss 0.619  mAP 0.662  top1 0.948  AUC 0.947  TPR@1% 0.564  9.7s
+epoch   6  loss 0.412  mAP 0.709  top1 0.969  AUC 0.914  TPR@1% 0.620  9.7s  *
+epoch   7  loss 0.350  mAP 0.655  top1 0.938  AUC 0.927  TPR@1% 0.530  9.7s
+epoch   8  loss 0.267  mAP 0.679  top1 0.958  AUC 0.943  TPR@1% 0.586  9.7s
+epoch   9  loss 0.176  mAP 0.675  top1 0.927  AUC 0.954  TPR@1% 0.576  9.8s
+epoch  10  loss 0.147  mAP 0.666  top1 0.927  AUC 0.953  TPR@1% 0.590  9.8s
+epoch  11  loss 0.086  mAP 0.695  top1 0.938  AUC 0.954  TPR@1% 0.609  9.7s
+epoch  12  loss 0.066  mAP 0.696  top1 0.948  AUC 0.960  TPR@1% 0.616  9.7s
+epoch  13  loss 0.041  mAP 0.691  top1 0.969  AUC 0.932  TPR@1% 0.622  9.7s
+epoch  14  loss 0.035  mAP 0.694  top1 0.938  AUC 0.963  TPR@1% 0.595  9.7s
+epoch  15  loss 0.016  mAP 0.704  top1 0.969  AUC 0.953  TPR@1% 0.619  9.7s
+epoch  16  loss 0.018  mAP 0.705  top1 0.958  AUC 0.959  TPR@1% 0.608  9.7s
+epoch  17  loss 0.005  mAP 0.706  top1 0.958  AUC 0.962  TPR@1% 0.614  9.7s
+epoch  18  loss 0.011  mAP 0.694  top1 0.969  AUC 0.958  TPR@1% 0.623  9.7s
+epoch  19  loss 0.008  mAP 0.690  top1 0.958  AUC 0.954  TPR@1% 0.620  9.9s
+epoch  20  loss 0.003  mAP 0.690  top1 0.948  AUC 0.957  TPR@1% 0.626  9.7s
+epoch  21  loss 0.003  mAP 0.675  top1 0.938  AUC 0.941  TPR@1% 0.606  9.7s
+epoch  22  loss 0.007  mAP 0.686  top1 0.958  AUC 0.945  TPR@1% 0.627  9.7s
+epoch  23  loss 0.005  mAP 0.682  top1 0.948  AUC 0.942  TPR@1% 0.622  9.7s
+epoch  24  loss 0.002  mAP 0.683  top1 0.948  AUC 0.947  TPR@1% 0.626  9.7s
+epoch  25  loss 0.001  mAP 0.681  top1 0.958  AUC 0.943  TPR@1% 0.627  9.6s
+epoch  26  loss 0.006  mAP 0.687  top1 0.969  AUC 0.936  TPR@1% 0.627  9.6s
+epoch  27  loss 0.001  mAP 0.685  top1 0.958  AUC 0.942  TPR@1% 0.628  9.9s
+epoch  28  loss 0.001  mAP 0.686  top1 0.958  AUC 0.940  TPR@1% 0.626  10.0s
+epoch  29  loss 0.003  mAP 0.687  top1 0.958  AUC 0.935  TPR@1% 0.628  9.7s
+epoch  30  loss 0.001  mAP 0.684  top1 0.948  AUC 0.947  TPR@1% 0.628  9.7s
+stage3_resnet50_d1_lr0.0003 best epoch 6 -> pawsadaan_validation_stage3_resnet50_d1_lr0.0003.json
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                     96   0.969   1.000   0.709   0.620   0.914      0.635        0.510
+cross_session           15   0.933   1.000   0.275   0.153   0.756      0.067        0.000
+session_unknown         81   0.975   1.000   0.790   0.721   0.977      0.741        0.580

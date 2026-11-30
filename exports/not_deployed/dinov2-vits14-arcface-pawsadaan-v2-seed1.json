@@ -1,0 +1,210 @@
+{
+  "format_version": 1,
+  "architecture": "dinov2-vits14-linear-bn-l2",
+  "dimensions": 512,
+  "preprocess": {
+    "size": 224,
+    "resize": 232,
+    "interpolation": "bilinear",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "exif_transpose": true
+  },
+  "model_version_base": "dinov2-vits14-arcface-pawsadaan-v2",
+  "backbone": {
+    "timm_model": "vit_small_patch14_dinov2.lvd142m",
+    "img_size": 224,
+    "num_classes": 0,
+    "pooling": "cls_token",
+    "feature_dimensions": 384,
+    "timm_version": "1.0.30",
+    "torch_version": "2.7.1+cu128"
+  },
+  "head": "Linear(384, 512, bias=False) -> BatchNorm1d(512) -> L2 normalize",
+  "source_checkpoint": "runs/data2_dinov2_lr3e-05_seed1/best.pt",
+  "source_checkpoint_sha256": "36ce0595f4e362215a4917a06e81dc2356dd3a7af905ed6d4bafb6f8c97010ed",
+  "manifest_sha256": {
+    "hellostreetcat_stage2.csv": "9058730c445f780a39640be3dcc6dbb4322d6fbd473b46fb9bbd220848ad7c73",
+    "pawsadaan_stage3.csv": "51814144b74307ef7d32a29c843ce94fa831aa50201069843e392ec1cef49f0f",
+    "pawsadaan_session_collection_needed.csv": "339d6d54145e61030b9889ad53cc316d313c2adc13224a46d353a705e9cb8f4d",
+    "split_summary.json": "9553ec89a00e579cce0658deb67068be28fdeb5b2c2a1ab3fe5dbf62cf459854"
+  },
+  "match_threshold": 0.4906247854232788,
+  "calibration": {
+    "split": "val",
+    "gallery": "one reference per cat",
+    "rule": "Maximum TPR at pairwise FPR <= 0.01 on validation",
+    "verification": {
+      "threshold": 0.4906247854232788,
+      "true_positive": 118,
+      "false_positive": 98,
+      "true_negative": 10488,
+      "false_negative": 40,
+      "recall": 0.7468,
+      "false_positive_rate": 0.00926,
+      "precision": 0.5463,
+      "report_catch_rate": 0.7468,
+      "report_false_alarm_rate": 0.4367,
+      "other_cats_per_report": 67
+    },
+    "service_preprocess_parity_min_cosine": 0.9999998211860657
+  },
+  "test_metrics": {
+    "split": "test",
+    "note": "reported once; nothing was tuned on it",
+    "at_threshold": {
+      "threshold": 0.4906247854232788,
+      "true_positive": 106,
+      "false_positive": 67,
+      "true_negative": 11357,
+      "false_negative": 62,
+      "recall": 0.631,
+      "false_positive_rate": 0.00586,
+      "precision": 0.6127,
+      "report_catch_rate": 0.631,
+      "report_false_alarm_rate": 0.244,
+      "other_cats_per_report": 68
+    },
+    "all": {
+      "queries": 168,
+      "query_cats": 20,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.9405,
+      "top1_ci95": [
+        0.8855,
+        0.9841
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.7608,
+      "mAP_ci95": [
+        0.6638,
+        0.8525
+      ],
+      "verification": {
+        "roc_auc": 0.966,
+        "positive_pairs": 1559,
+        "negative_pairs": 84625,
+        "tpr_at_fpr_0.01": 0.6504,
+        "threshold_at_fpr_0.01": 0.4608,
+        "tpr_at_fpr_0.001": 0.4047,
+        "threshold_at_fpr_0.001": 0.6111
+      },
+      "single_reference": {
+        "queries": 168,
+        "query_cats": 20,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.744,
+        "top1_ci95": [
+          0.5932,
+          0.8689
+        ],
+        "top5": 0.8929,
+        "top5_ci95": [
+          0.7865,
+          0.9745
+        ],
+        "mAP": 0.807,
+        "mAP_ci95": [
+          0.6863,
+          0.9063
+        ],
+        "verification": {
+          "roc_auc": 0.9641,
+          "positive_pairs": 168,
+          "negative_pairs": 11424,
+          "tpr_at_fpr_0.01": 0.6964,
+          "threshold_at_fpr_0.01": 0.4523,
+          "tpr_at_fpr_0.001": 0.4583,
+          "threshold_at_fpr_0.001": 0.6054
+        }
+      }
+    },
+    "cross_session": {
+      "queries": 20,
+      "query_cats": 2,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.95,
+      "top1_ci95": [
+        0.8333,
+        1.0
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.8048,
+      "mAP_ci95": [
+        0.7924,
+        0.8338
+      ],
+      "verification": {
+        "roc_auc": 0.9821,
+        "positive_pairs": 218,
+        "negative_pairs": 10042,
+        "tpr_at_fpr_0.01": 0.6835,
+        "threshold_at_fpr_0.01": 0.3961,
+        "tpr_at_fpr_0.001": 0.4266,
+        "threshold_at_fpr_0.001": 0.5013
+      },
+      "single_reference": {
+        "queries": 20,
+        "query_cats": 2,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.75,
+        "top1_ci95": [
+          0.6429,
+          1.0
+        ],
+        "top5": 1.0,
+        "top5_ci95": [
+          1.0,
+          1.0
+        ],
+        "mAP": 0.8667,
+        "mAP_ci95": [
+          0.8095,
+          1.0
+        ],
+        "verification": {
+          "roc_auc": 0.9942,
+          "positive_pairs": 20,
+          "negative_pairs": 1360,
+          "tpr_at_fpr_0.01": 0.7,
+          "threshold_at_fpr_0.01": 0.3846,
+          "tpr_at_fpr_0.001": 0.45,
+          "threshold_at_fpr_0.001": 0.4523
+        }
+      }
+    }
+  },
+  "training": {
+    "stage": "stage3 only (no Hello Street Cat pre-training)",
+    "best_epoch": 14,
+    "loss": "ArcFace s=30 m=0.3",
+    "backbone_lr": 3e-05,
+    "trainable_depth": 4,
+    "train_photos": 1629,
+    "train_cats": 81,
+    "seed": 1
+  },
+  "experimental": true,
+  "created_utc": "2026-11-11T09:14:00+00:00",
+  "bundle_sha256": "57e991544ebeb8256c32a581c33d7b799140e9e6a5ec4a1fa63e46f142463e56"
+}

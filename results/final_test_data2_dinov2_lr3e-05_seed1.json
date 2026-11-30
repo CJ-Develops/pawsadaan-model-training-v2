@@ -1,0 +1,212 @@
+{
+  "model": "data2_dinov2_lr3e-05_seed1",
+  "threshold": 0.4906247854232788,
+  "validation_at_threshold": {
+    "threshold": 0.4906247854232788,
+    "true_positive": 118,
+    "false_positive": 98,
+    "true_negative": 10488,
+    "false_negative": 40,
+    "recall": 0.7468,
+    "false_positive_rate": 0.00926,
+    "precision": 0.5463,
+    "report_catch_rate": 0.7468,
+    "report_false_alarm_rate": 0.4367,
+    "other_cats_per_report": 67
+  },
+  "test_at_threshold": {
+    "threshold": 0.4906247854232788,
+    "true_positive": 106,
+    "false_positive": 67,
+    "true_negative": 11357,
+    "false_negative": 62,
+    "recall": 0.631,
+    "false_positive_rate": 0.00586,
+    "precision": 0.6127,
+    "report_catch_rate": 0.631,
+    "report_false_alarm_rate": 0.244,
+    "other_cats_per_report": 68
+  },
+  "test_metrics": {
+    "all": {
+      "queries": 168,
+      "query_cats": 20,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.9405,
+      "top1_ci95": [
+        0.8855,
+        0.9841
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.7608,
+      "mAP_ci95": [
+        0.6638,
+        0.8525
+      ],
+      "verification": {
+        "roc_auc": 0.966,
+        "positive_pairs": 1559,
+        "negative_pairs": 84625,
+        "tpr_at_fpr_0.01": 0.6504,
+        "threshold_at_fpr_0.01": 0.4608,
+        "tpr_at_fpr_0.001": 0.4047,
+        "threshold_at_fpr_0.001": 0.6111
+      },
+      "single_reference": {
+        "queries": 168,
+        "query_cats": 20,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.744,
+        "top1_ci95": [
+          0.5932,
+          0.8689
+        ],
+        "top5": 0.8929,
+        "top5_ci95": [
+          0.7865,
+          0.9745
+        ],
+        "mAP": 0.807,
+        "mAP_ci95": [
+          0.6863,
+          0.9063
+        ],
+        "verification": {
+          "roc_auc": 0.9641,
+          "positive_pairs": 168,
+          "negative_pairs": 11424,
+          "tpr_at_fpr_0.01": 0.6964,
+          "threshold_at_fpr_0.01": 0.4523,
+          "tpr_at_fpr_0.001": 0.4583,
+          "threshold_at_fpr_0.001": 0.6054
+        }
+      }
+    },
+    "cross_session": {
+      "queries": 20,
+      "query_cats": 2,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.95,
+      "top1_ci95": [
+        0.8333,
+        1.0
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.8048,
+      "mAP_ci95": [
+        0.7924,
+        0.8338
+      ],
+      "verification": {
+        "roc_auc": 0.9821,
+        "positive_pairs": 218,
+        "negative_pairs": 10042,
+        "tpr_at_fpr_0.01": 0.6835,
+        "threshold_at_fpr_0.01": 0.3961,
+        "tpr_at_fpr_0.001": 0.4266,
+        "threshold_at_fpr_0.001": 0.5013
+      },
+      "single_reference": {
+        "queries": 20,
+        "query_cats": 2,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.75,
+        "top1_ci95": [
+          0.6429,
+          1.0
+        ],
+        "top5": 1.0,
+        "top5_ci95": [
+          1.0,
+          1.0
+        ],
+        "mAP": 0.8667,
+        "mAP_ci95": [
+          0.8095,
+          1.0
+        ],
+        "verification": {
+          "roc_auc": 0.9942,
+          "positive_pairs": 20,
+          "negative_pairs": 1360,
+          "tpr_at_fpr_0.01": 0.7,
+          "threshold_at_fpr_0.01": 0.3846,
+          "tpr_at_fpr_0.001": 0.45,
+          "threshold_at_fpr_0.001": 0.4523
+        }
+      }
+    },
+    "session_unknown": {
+      "queries": 148,
+      "query_cats": 18,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.9392,
+      "top1_ci95": [
+        0.8784,
+        0.9891
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.7548,
+      "mAP_ci95": [
+        0.6536,
+        0.8558
+      ],
+      "verification": {
+        "roc_auc": 0.9641,
+        "positive_pairs": 1341,
+        "negative_pairs": 74583,
+        "tpr_at_fpr_0.01": 0.6562,
+        "threshold_at_fpr_0.01": 0.4696,
+        "tpr_at_fpr_0.001": 0.434,
+        "threshold_at_fpr_0.001": 0.6188
+      },
+      "single_reference": {
+        "queries": 148,
+        "query_cats": 18,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.7432,
+        "top1_ci95": [
+          0.5685,
+          0.8837
+        ],
+        "top5": 0.8784,
+        "top5_ci95": [
+          0.75,
+          0.9648
+        ],
+        "mAP": 0.799,
+        "mAP_ci95": [
+          0.6555,
+          0.9104
+        ],
+        "verification": {
+          "roc_auc": 0.961,
+          "positive_pairs": 148,
+          "negative_pairs": 10064,
+          "tpr_at_fpr_0.01": 0.723,
+          "threshold_at_fpr_0.01": 0.4606,
+          "tpr_at_fpr_0.001": 0.5,
+          "threshold_at_fpr_0.001": 0.6124
+        }
+      }
+    }
+  }
+}

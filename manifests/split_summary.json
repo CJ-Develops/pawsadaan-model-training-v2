@@ -9,17 +9,18 @@
     "validation_identities": 8,
     "test_identities": 8,
     "excluded_low_count_identities": 14,
-    "excluded_exact_duplicate_files": 4
+    "excluded_exact_duplicate_files": 4,
+    "note": "hellostreetcat/ folder removed; manifest kept from the previous build, images no longer on disk (Stage 2 is not used)"
   },
   "pawsadaan_stage3": {
     "seed": 42,
-    "primary_identities": 77,
-    "train_identities": 53,
-    "validation_identities": 12,
-    "test_identities": 12,
-    "primary_images": 1351,
-    "supplemental_images_not_in_initial_run": 167,
-    "limited_images_held_out_initially": 323,
+    "primary_identities": 120,
+    "train_identities": 81,
+    "validation_identities": 19,
+    "test_identities": 20,
+    "primary_images": 2277,
+    "supplemental_images_not_in_initial_run": 165,
+    "limited_images_held_out_initially": 352,
     "v1_identities_with_unchanged_split": 60,
     "identities_by_assignment_batch": {
       "2026-09-25": {
@@ -42,6 +43,52 @@
       },
       "2026-09-25_trina": {
         "Trina": "train"
+      },
+      "2026-11-11": {
+        "Alana": "train",
+        "Beau": "train",
+        "Bowie": "train",
+        "Casey": "validation",
+        "Damien": "test",
+        "Dennies": "train",
+        "Dior": "train",
+        "EMI": "train",
+        "Elle": "train",
+        "Ferry": "validation",
+        "Guine": "validation",
+        "Henley": "test",
+        "Henry": "test",
+        "Ilsa": "train",
+        "Ishaan": "train",
+        "Julian": "train",
+        "Kai": "train",
+        "Keiji": "train",
+        "Kelsey": "validation",
+        "Lei": "train",
+        "Leroy": "train",
+        "Macie": "test",
+        "Maya": "train",
+        "Noah": "test",
+        "Nosi": "train",
+        "Opal": "test",
+        "Otis": "validation",
+        "Philip": "train",
+        "Quade": "train",
+        "Quentin": "train",
+        "Riggs": "test",
+        "Rish": "validation",
+        "Rosalie": "train",
+        "Saede": "validation",
+        "Sol": "train",
+        "TALA": "test",
+        "TILO": "train",
+        "Taj": "train",
+        "Ushi": "train",
+        "Uzzi": "validation",
+        "Vander": "train",
+        "Westie": "train",
+        "Xue": "train",
+        "Zia": "train"
       }
     },
     "cross_session_identities": {
@@ -53,5 +100,5 @@
     "reviewed_session_overrides": 16,
     "session_limitation": "Most primary images lack reliable capture-session metadata. Identity-disjoint splitting prevents train/validation/test leakage; true cross-session query/gallery evaluation is assigned only where at least two capture sessions are known from EXIF or from the reviewed capture_sessions.csv."
   },
-  "pawsadaan_identities_needing_an_additional_dated_session": 73
+  "pawsadaan_identities_needing_an_additional_dated_session": 116
 }

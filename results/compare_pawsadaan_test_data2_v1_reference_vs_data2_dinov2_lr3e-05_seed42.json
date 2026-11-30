@@ -1,0 +1,60 @@
+{
+  "a": "data2_v1_reference",
+  "b": "data2_dinov2_lr3e-05_seed42",
+  "dataset": "pawsadaan",
+  "split": "test",
+  "query_cats": 20,
+  "bootstrap_rounds": 1000,
+  "metrics": {
+    "mAP": {
+      "a": 0.7803,
+      "b": 0.7994,
+      "gap": 0.0191,
+      "gap_ci95": [
+        -0.0151,
+        0.0515
+      ],
+      "b_ahead_fraction": 0.867
+    },
+    "top1": {
+      "a": 0.9702,
+      "b": 0.9762,
+      "gap": 0.006,
+      "gap_ci95": [
+        -0.0195,
+        0.0335
+      ],
+      "b_ahead_fraction": 0.591
+    },
+    "roc_auc": {
+      "a": 0.9718,
+      "b": 0.976,
+      "gap": 0.0042,
+      "gap_ci95": [
+        -0.0049,
+        0.0128
+      ],
+      "b_ahead_fraction": 0.783
+    },
+    "tpr_at_fpr_1pct": {
+      "a": 0.6312,
+      "b": 0.7049,
+      "gap": 0.0737,
+      "gap_ci95": [
+        -0.018,
+        0.1574
+      ],
+      "b_ahead_fraction": 0.935
+    },
+    "single_reference_tpr_at_fpr_1pct": {
+      "a": 0.7024,
+      "b": 0.7083,
+      "gap": 0.0059,
+      "gap_ci95": [
+        -0.0869,
+        0.089
+      ],
+      "b_ahead_fraction": 0.542
+    }
+  }
+}

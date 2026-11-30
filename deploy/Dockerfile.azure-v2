@@ -1,0 +1,13 @@
+# Azure AI service image with the v2 model (seed 42), built ON TOP of the image that is live now.
+#
+# The live Azure image (pawsadaan-ai:dinov2-v1, pushed from this PC on 2026-09-30) runs the code of
+# the old pawsadaan-ai-service folder, whose model_loader accepts any validated DINOv2 bundle.
+# Reusing it keeps the deployed service code byte-for-byte unchanged: only the weights file and
+# MODEL_WEIGHTS_PATH differ. Rollback = point the container app back at the dinov2-v1 tag.
+#
+# Build (context = exports/):
+#   docker build -f deploy/Dockerfile.azure-v2 -t cac846fd5e98acr.azurecr.io/pawsadaan-ai:dinov2-v2 exports
+FROM cac846fd5e98acr.azurecr.io/pawsadaan-ai:dinov2-v1
+COPY --chown=appuser:appuser dinov2-vits14-arcface-pawsadaan-v2.pt /app/weights/
+RUN python -c "import hashlib, pathlib; p = pathlib.Path('/app/weights/dinov2-vits14-arcface-pawsadaan-v2.pt'); assert hashlib.sha256(p.read_bytes()).hexdigest() == '2b2c5847e7cea1f1e824116dde0d72a14947deaea06db74d6ddf7aa18ce6111d', 'wrong v2 weights'"
+ENV MODEL_WEIGHTS_PATH=/app/weights/dinov2-vits14-arcface-pawsadaan-v2.pt

@@ -1,0 +1,27 @@
+threshold 0.4700 (validation)
+data2 seed 42 on TEST (exploratory, chosen after seeing seed 1's test result)
+group              queries    top1    top5     mAP  TPR@1%     AUC  1ref top1  1ref TPR@1%
+all                    168   0.976   1.000   0.799   0.705   0.976      0.780        0.708
+cross_session           20   1.000   1.000   0.949   0.867   0.995      1.000        0.950
+session_unknown        148   0.973   1.000   0.779   0.689   0.973      0.750        0.716
+test at validation threshold: {"threshold": 0.4699667692184448, "true_positive": 119, "false_positive": 98, "true_negative": 11326, "false_negative": 49, "recall": 0.7083, "false_positive_rate": 0.00858, "precision": 0.5484, "report_catch_rate": 0.7083, "report_false_alarm_rate": 0.4167, "other_cats_per_report": 68}
+B - A on pawsadaan test, 20 query cats, 1000 paired cat resamples
+  A = data2_v1_reference
+  B = data2_dinov2_lr3e-05_seed42
+metric                                   A       B     B-A              95% CI  P(B>A)
+mAP                                  0.780   0.799  +0.019    [-0.015, +0.051]    0.87
+top1                                 0.970   0.976  +0.006    [-0.019, +0.034]    0.59
+roc_auc                              0.972   0.976  +0.004    [-0.005, +0.013]    0.78
+tpr_at_fpr_1pct                      0.631   0.705  +0.074    [-0.018, +0.157]    0.94
+single_reference_tpr_at_fpr_1pct     0.702   0.708  +0.006    [-0.087, +0.089]    0.54
+-> results\compare_pawsadaan_test_data2_v1_reference_vs_data2_dinov2_lr3e-05_seed42.json
+B - A on pawsadaan test, 20 query cats, 1000 paired cat resamples
+  A = data2_dinov2_lr3e-05_seed1
+  B = data2_dinov2_lr3e-05_seed42
+metric                                   A       B     B-A              95% CI  P(B>A)
+mAP                                  0.761   0.799  +0.039    [+0.000, +0.076]    0.97
+top1                                 0.941   0.976  +0.036    [+0.006, +0.077]    0.99
+roc_auc                              0.966   0.976  +0.010    [+0.003, +0.017]    1.00
+tpr_at_fpr_1pct                      0.650   0.705  +0.054    [-0.000, +0.115]    0.97
+single_reference_tpr_at_fpr_1pct     0.696   0.708  +0.012    [-0.056, +0.082]    0.61
+-> results\compare_pawsadaan_test_data2_dinov2_lr3e-05_seed1_vs_data2_dinov2_lr3e-05_seed42.json

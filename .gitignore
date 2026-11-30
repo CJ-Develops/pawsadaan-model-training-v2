@@ -1,6 +1,12 @@
 venv/
 __pycache__/
-runs/
 *.pt
 *.pth
 *.zip
+
+# runs/: keep the experiment scripts, logs and per-run training curves (log.jsonl);
+# ignore checkpoints (*.pt above), the decoded-image cache, local package installs
+# and test images.
+runs/cache/
+runs/render_cpu_packages/
+runs/*.jpg

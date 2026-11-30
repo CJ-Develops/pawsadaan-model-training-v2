@@ -1,0 +1,131 @@
+{
+  "note": "Multi-photo matching (option C, up to 5 photos per cat): calibrate on validation, test ONCE.\n\nSetup fixed with the user on 2026-11-11 BEFORE this run: each cat is represented by up to 5\nreference photos (its first 5 gallery photos in evaluate.py's hash-stable order; for\ndifferent-day cats these come from the earlier day), cat score = best of those photos.\nThreshold per model = highest recall at cat-level false-match rate <= 1% on VALIDATION.\nTest is then scored once with those thresholds, against today's setup (v1, 1 photo, 0.5165).\n\n  * v1  k=5 : clean result (v1 is locked; k and threshold decided without the test split).\n  * seed42 k=5 : seed 42 was picked after seeing test results -> exploratory, see CLAUDE.md.\nPaired cat-bootstrap 95% CIs vs today's setup. Writes results/final_test_multiref_k5.json.",
+  "setups": {
+    "today: v1, 1 photo": {
+      "model": "v1",
+      "photos_per_cat": 1,
+      "threshold": 0.5165,
+      "validation": null,
+      "test": {
+        "found": 0.7202,
+        "top1": 0.7619,
+        "false_flag": 0.4048,
+        "false_match_rate": 0.0111
+      },
+      "test_different_day": {
+        "found": 0.55,
+        "top1": 0.7,
+        "false_flag": 0.2,
+        "false_match_rate": 0.0029
+      },
+      "test_ci95": {
+        "found": [
+          0.5833,
+          0.851
+        ],
+        "top1": [
+          0.6353,
+          0.8854
+        ]
+      }
+    },
+    "v1, up to 5 photos": {
+      "model": "v1",
+      "photos_per_cat": 5,
+      "threshold": 0.5693,
+      "validation": {
+        "found": 0.8861,
+        "top1": 0.9304,
+        "false_flag": 0.4494,
+        "false_match_rate": 0.0099
+      },
+      "test": {
+        "found": 0.881,
+        "top1": 0.9524,
+        "false_flag": 0.3929,
+        "false_match_rate": 0.0109
+      },
+      "test_different_day": {
+        "found": 0.55,
+        "top1": 1.0,
+        "false_flag": 0.05,
+        "false_match_rate": 0.0007
+      },
+      "test_ci95": {
+        "found": [
+          0.7701,
+          0.9822
+        ],
+        "top1": [
+          0.9053,
+          0.989
+        ]
+      },
+      "gap_vs_today": {
+        "found": {
+          "gap": 0.1607,
+          "ci95": [
+            0.0786,
+            0.2455
+          ]
+        },
+        "top1": {
+          "gap": 0.1905,
+          "ci95": [
+            0.0878,
+            0.3077
+          ]
+        }
+      }
+    },
+    "seed42, up to 5 photos": {
+      "model": "seed42",
+      "photos_per_cat": 5,
+      "threshold": 0.5357,
+      "validation": {
+        "found": 0.962,
+        "top1": 0.8861,
+        "false_flag": 0.4114,
+        "false_match_rate": 0.0096
+      },
+      "test": {
+        "found": 0.8869,
+        "top1": 0.9464,
+        "false_flag": 0.4107,
+        "false_match_rate": 0.0083
+      },
+      "test_different_day": {
+        "found": 0.85,
+        "top1": 1.0,
+        "false_flag": 0.1,
+        "false_match_rate": 0.0022
+      },
+      "test_ci95": {
+        "found": [
+          0.7974,
+          0.9683
+        ],
+        "top1": [
+          0.9021,
+          0.9836
+        ]
+      },
+      "gap_vs_today": {
+        "found": {
+          "gap": 0.1667,
+          "ci95": [
+            0.0769,
+            0.2514
+          ]
+        },
+        "top1": {
+          "gap": 0.1845,
+          "ci95": [
+            0.0781,
+            0.3141
+          ]
+        }
+      }
+    }
+  }
+}

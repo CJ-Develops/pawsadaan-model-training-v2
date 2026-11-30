@@ -24,6 +24,9 @@ from config import (FROZEN_RECORD, MANIFEST_DIR, MANIFEST_FILES, SOURCE_ROOT,
                     UPSTREAM_MANIFEST_DIR)
 
 IMAGE_MANIFESTS = ("hellostreetcat_stage2.csv", "pawsadaan_stage3.csv")
+# The Hello Street Cat photos were deleted after Stage 2 was dropped (see CLAUDE.md). Its manifest
+# is kept for the record, but its images are only verified while the folder still exists.
+HSC_MANIFEST, HSC_FOLDER = "hellostreetcat_stage2.csv", SOURCE_ROOT / "hellostreetcat"
 
 
 def sha256(path: Path) -> str:
@@ -48,7 +51,12 @@ def verify_images(folder: Path) -> dict:
     summary = {}
     for name in IMAGE_MANIFESTS:
         rows = read_rows(folder / name)
-        for row in rows:
+        if name == HSC_MANIFEST and not HSC_FOLDER.is_dir():
+            print(f"Note: {HSC_FOLDER.name}/ is gone; {name} images not verified (Stage 2 unused).")
+            rows_to_check = []
+        else:
+            rows_to_check = rows
+        for row in rows_to_check:
             image = SOURCE_ROOT / row["image_path"]
             if not image.is_file():
                 problems.append(f"missing: {row['image_path']}")

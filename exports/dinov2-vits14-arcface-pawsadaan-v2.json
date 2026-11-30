@@ -1,0 +1,849 @@
+{
+  "format_version": 1,
+  "architecture": "dinov2-vits14-linear-bn-l2",
+  "dimensions": 512,
+  "preprocess": {
+    "size": 224,
+    "resize": 232,
+    "interpolation": "bilinear",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "exif_transpose": true
+  },
+  "model_version_base": "dinov2-vits14-arcface-pawsadaan-v2",
+  "backbone": {
+    "timm_model": "vit_small_patch14_dinov2.lvd142m",
+    "img_size": 224,
+    "num_classes": 0,
+    "pooling": "cls_token",
+    "feature_dimensions": 384,
+    "timm_version": "1.0.30",
+    "torch_version": "2.7.1+cu128"
+  },
+  "head": "Linear(384, 512, bias=False) -> BatchNorm1d(512) -> L2 normalize",
+  "source_checkpoint": "runs/data2_dinov2_lr3e-05_seed42/best.pt",
+  "source_checkpoint_sha256": "449adce2c3f44d6641c8d37855374eff9321fba77556fcd383b4a1c5ce6d616d",
+  "manifest_sha256": {
+    "hellostreetcat_stage2.csv": "9058730c445f780a39640be3dcc6dbb4322d6fbd473b46fb9bbd220848ad7c73",
+    "pawsadaan_stage3.csv": "51814144b74307ef7d32a29c843ce94fa831aa50201069843e392ec1cef49f0f",
+    "pawsadaan_session_collection_needed.csv": "339d6d54145e61030b9889ad53cc316d313c2adc13224a46d353a705e9cb8f4d",
+    "split_summary.json": "9553ec89a00e579cce0658deb67068be28fdeb5b2c2a1ab3fe5dbf62cf459854"
+  },
+  "match_threshold": 0.4699667692184448,
+  "calibration": {
+    "split": "val",
+    "gallery": "one reference per cat",
+    "rule": "Maximum TPR at pairwise FPR <= 0.01 on validation",
+    "verification": {
+      "threshold": 0.4699667692184448,
+      "true_positive": 128,
+      "false_positive": 105,
+      "true_negative": 10481,
+      "false_negative": 30,
+      "recall": 0.8101,
+      "false_positive_rate": 0.00992,
+      "precision": 0.5494,
+      "report_catch_rate": 0.8101,
+      "report_false_alarm_rate": 0.4177,
+      "other_cats_per_report": 67
+    },
+    "service_preprocess_parity_min_cosine": 0.9999998807907104
+  },
+  "profile_match": {
+    "photos_per_cat": 5,
+    "threshold": 0.5356748104095459,
+    "split": "val",
+    "rule": "Maximum recall at cat-level false-match rate <= 0.01; cat score = best of its first 5 gallery photos",
+    "verification": {
+      "threshold": 0.5356748104095459,
+      "true_positive": 152,
+      "false_positive": 102,
+      "true_negative": 10484,
+      "false_negative": 6,
+      "recall": 0.962,
+      "false_positive_rate": 0.00964,
+      "precision": 0.5984,
+      "report_catch_rate": 0.962,
+      "report_false_alarm_rate": 0.4114,
+      "other_cats_per_report": 67
+    }
+  },
+  "test_metrics": {
+    "split": "test",
+    "note": "not re-run at export; see the recorded result files",
+    "recorded_results": {
+      "exploratory_test_data2_dinov2_lr3e-05_seed42.json": {
+        "model": "data2_dinov2_lr3e-05_seed42",
+        "status": "exploratory",
+        "note": "EXPLORATORY: score data2 seed 42 on the test split AFTER seed 1's test result was seen.\n\nRequested by the user on 2026-11-11. Because this run is chosen after looking at test results,\nits test numbers are not an unbiased final score: if seed 42 is picked because it does better\nhere, that choice is tuned on test and needs confirmation on new cats. Threshold is still set on\nvalidation only (same rule as calibrate_and_export.py). Nothing is exported.\nWrites results/exploratory_test_data2_dinov2_lr3e-05_seed42.json.",
+        "threshold": 0.4699667692184448,
+        "validation_at_threshold": {
+          "threshold": 0.4699667692184448,
+          "true_positive": 128,
+          "false_positive": 105,
+          "true_negative": 10481,
+          "false_negative": 30,
+          "recall": 0.8101,
+          "false_positive_rate": 0.00992,
+          "precision": 0.5494,
+          "report_catch_rate": 0.8101,
+          "report_false_alarm_rate": 0.4177,
+          "other_cats_per_report": 67
+        },
+        "test_at_threshold": {
+          "threshold": 0.4699667692184448,
+          "true_positive": 119,
+          "false_positive": 98,
+          "true_negative": 11326,
+          "false_negative": 49,
+          "recall": 0.7083,
+          "false_positive_rate": 0.00858,
+          "precision": 0.5484,
+          "report_catch_rate": 0.7083,
+          "report_false_alarm_rate": 0.4167,
+          "other_cats_per_report": 68
+        },
+        "test_metrics": {
+          "all": {
+            "queries": 168,
+            "query_cats": 20,
+            "gallery_photos": 513,
+            "gallery_cats": 69,
+            "top1": 0.9762,
+            "top1_ci95": [
+              0.9435,
+              1.0
+            ],
+            "top5": 1.0,
+            "top5_ci95": [
+              1.0,
+              1.0
+            ],
+            "mAP": 0.7994,
+            "mAP_ci95": [
+              0.7185,
+              0.8821
+            ],
+            "verification": {
+              "roc_auc": 0.976,
+              "positive_pairs": 1559,
+              "negative_pairs": 84625,
+              "tpr_at_fpr_0.01": 0.7049,
+              "threshold_at_fpr_0.01": 0.462,
+              "tpr_at_fpr_0.001": 0.4759,
+              "threshold_at_fpr_0.001": 0.6017
+            },
+            "single_reference": {
+              "queries": 168,
+              "query_cats": 20,
+              "gallery_photos": 69,
+              "gallery_cats": 69,
+              "top1": 0.7798,
+              "top1_ci95": [
+                0.6185,
+                0.9272
+              ],
+              "top5": 0.9107,
+              "top5_ci95": [
+                0.7916,
+                0.9883
+              ],
+              "mAP": 0.8385,
+              "mAP_ci95": [
+                0.7048,
+                0.9508
+              ],
+              "verification": {
+                "roc_auc": 0.9747,
+                "positive_pairs": 168,
+                "negative_pairs": 11424,
+                "tpr_at_fpr_0.01": 0.7083,
+                "threshold_at_fpr_0.01": 0.4729,
+                "tpr_at_fpr_0.001": 0.6012,
+                "threshold_at_fpr_0.001": 0.5636
+              }
+            }
+          },
+          "cross_session": {
+            "queries": 20,
+            "query_cats": 2,
+            "gallery_photos": 513,
+            "gallery_cats": 69,
+            "top1": 1.0,
+            "top1_ci95": [
+              1.0,
+              1.0
+            ],
+            "top5": 1.0,
+            "top5_ci95": [
+              1.0,
+              1.0
+            ],
+            "mAP": 0.9488,
+            "mAP_ci95": [
+              0.9352,
+              0.9805
+            ],
+            "verification": {
+              "roc_auc": 0.9947,
+              "positive_pairs": 218,
+              "negative_pairs": 10042,
+              "tpr_at_fpr_0.01": 0.867,
+              "threshold_at_fpr_0.01": 0.3951,
+              "tpr_at_fpr_0.001": 0.6055,
+              "threshold_at_fpr_0.001": 0.5198
+            },
+            "single_reference": {
+              "queries": 20,
+              "query_cats": 2,
+              "gallery_photos": 69,
+              "gallery_cats": 69,
+              "top1": 1.0,
+              "top1_ci95": [
+                1.0,
+                1.0
+              ],
+              "top5": 1.0,
+              "top5_ci95": [
+                1.0,
+                1.0
+              ],
+              "mAP": 1.0,
+              "mAP_ci95": [
+                1.0,
+                1.0
+              ],
+              "verification": {
+                "roc_auc": 0.9977,
+                "positive_pairs": 20,
+                "negative_pairs": 1360,
+                "tpr_at_fpr_0.01": 0.95,
+                "threshold_at_fpr_0.01": 0.3671,
+                "tpr_at_fpr_0.001": 0.6,
+                "threshold_at_fpr_0.001": 0.5295
+              }
+            }
+          },
+          "session_unknown": {
+            "queries": 148,
+            "query_cats": 18,
+            "gallery_photos": 513,
+            "gallery_cats": 69,
+            "top1": 0.973,
+            "top1_ci95": [
+              0.9398,
+              1.0
+            ],
+            "top5": 1.0,
+            "top5_ci95": [
+              1.0,
+              1.0
+            ],
+            "mAP": 0.7793,
+            "mAP_ci95": [
+              0.6988,
+              0.863
+            ],
+            "verification": {
+              "roc_auc": 0.973,
+              "positive_pairs": 1341,
+              "negative_pairs": 74583,
+              "tpr_at_fpr_0.01": 0.689,
+              "threshold_at_fpr_0.01": 0.4687,
+              "tpr_at_fpr_0.001": 0.4832,
+              "threshold_at_fpr_0.001": 0.6078
+            },
+            "single_reference": {
+              "queries": 148,
+              "query_cats": 18,
+              "gallery_photos": 69,
+              "gallery_cats": 69,
+              "top1": 0.75,
+              "top1_ci95": [
+                0.5782,
+                0.9111
+              ],
+              "top5": 0.8986,
+              "top5_ci95": [
+                0.7555,
+                0.9859
+              ],
+              "mAP": 0.8167,
+              "mAP_ci95": [
+                0.6711,
+                0.9396
+              ],
+              "verification": {
+                "roc_auc": 0.9712,
+                "positive_pairs": 148,
+                "negative_pairs": 10064,
+                "tpr_at_fpr_0.01": 0.7162,
+                "threshold_at_fpr_0.01": 0.4729,
+                "tpr_at_fpr_0.001": 0.6014,
+                "threshold_at_fpr_0.001": 0.5738
+              }
+            }
+          }
+        }
+      },
+      "final_test_multiref_k5.json": {
+        "note": "Multi-photo matching (option C, up to 5 photos per cat): calibrate on validation, test ONCE.\n\nSetup fixed with the user on 2026-11-11 BEFORE this run: each cat is represented by up to 5\nreference photos (its first 5 gallery photos in evaluate.py's hash-stable order; for\ndifferent-day cats these come from the earlier day), cat score = best of those photos.\nThreshold per model = highest recall at cat-level false-match rate <= 1% on VALIDATION.\nTest is then scored once with those thresholds, against today's setup (v1, 1 photo, 0.5165).\n\n  * v1  k=5 : clean result (v1 is locked; k and threshold decided without the test split).\n  * seed42 k=5 : seed 42 was picked after seeing test results -> exploratory, see CLAUDE.md.\nPaired cat-bootstrap 95% CIs vs today's setup. Writes results/final_test_multiref_k5.json.",
+        "setups": {
+          "today: v1, 1 photo": {
+            "model": "v1",
+            "photos_per_cat": 1,
+            "threshold": 0.5165,
+            "validation": null,
+            "test": {
+              "found": 0.7202,
+              "top1": 0.7619,
+              "false_flag": 0.4048,
+              "false_match_rate": 0.0111
+            },
+            "test_different_day": {
+              "found": 0.55,
+              "top1": 0.7,
+              "false_flag": 0.2,
+              "false_match_rate": 0.0029
+            },
+            "test_ci95": {
+              "found": [
+                0.5833,
+                0.851
+              ],
+              "top1": [
+                0.6353,
+                0.8854
+              ]
+            }
+          },
+          "v1, up to 5 photos": {
+            "model": "v1",
+            "photos_per_cat": 5,
+            "threshold": 0.5693,
+            "validation": {
+              "found": 0.8861,
+              "top1": 0.9304,
+              "false_flag": 0.4494,
+              "false_match_rate": 0.0099
+            },
+            "test": {
+              "found": 0.881,
+              "top1": 0.9524,
+              "false_flag": 0.3929,
+              "false_match_rate": 0.0109
+            },
+            "test_different_day": {
+              "found": 0.55,
+              "top1": 1.0,
+              "false_flag": 0.05,
+              "false_match_rate": 0.0007
+            },
+            "test_ci95": {
+              "found": [
+                0.7701,
+                0.9822
+              ],
+              "top1": [
+                0.9053,
+                0.989
+              ]
+            },
+            "gap_vs_today": {
+              "found": {
+                "gap": 0.1607,
+                "ci95": [
+                  0.0786,
+                  0.2455
+                ]
+              },
+              "top1": {
+                "gap": 0.1905,
+                "ci95": [
+                  0.0878,
+                  0.3077
+                ]
+              }
+            }
+          },
+          "seed42, up to 5 photos": {
+            "model": "seed42",
+            "photos_per_cat": 5,
+            "threshold": 0.5357,
+            "validation": {
+              "found": 0.962,
+              "top1": 0.8861,
+              "false_flag": 0.4114,
+              "false_match_rate": 0.0096
+            },
+            "test": {
+              "found": 0.8869,
+              "top1": 0.9464,
+              "false_flag": 0.4107,
+              "false_match_rate": 0.0083
+            },
+            "test_different_day": {
+              "found": 0.85,
+              "top1": 1.0,
+              "false_flag": 0.1,
+              "false_match_rate": 0.0022
+            },
+            "test_ci95": {
+              "found": [
+                0.7974,
+                0.9683
+              ],
+              "top1": [
+                0.9021,
+                0.9836
+              ]
+            },
+            "gap_vs_today": {
+              "found": {
+                "gap": 0.1667,
+                "ci95": [
+                  0.0769,
+                  0.2514
+                ]
+              },
+              "top1": {
+                "gap": 0.1845,
+                "ci95": [
+                  0.0781,
+                  0.3141
+                ]
+              }
+            }
+          }
+        }
+      },
+      "pooled_val_test_v1_vs_seed42.json": {
+        "note": "Option 1 (2026-11-11): weight of evidence for seed 42 vs v1, pooling validation + test cats.\n\nBoth splits are already used (validation picked seed 42's epoch; test was seen before seed 42 was\nscored), so this is supporting evidence, not a clean final score. Nothing is selected from it.\n\nPaired cat bootstrap (1000 resamples of cats, same resample for both models) of seed42 - v1:\n  * pooled over all 39 cats, and per split;\n  * subgroups: November-batch cats, original cats (same-day split), different-day (cross_session).\nMetrics per query photo: mAP, top-1 (all gallery photos), top-1 with one reference photo per cat,\n\"found\" = own cat's single reference >= the model's own threshold (v1 0.5165 deployed, seed 42\n0.4700 from validation); per pair: pairwise FPR at that threshold, TPR at pairwise FPR 1%.\nWrites results/pooled_val_test_v1_vs_seed42.json.",
+        "thresholds": {
+          "v1": 0.5165491104125977,
+          "seed42": 0.4699667692184448
+        },
+        "bootstrap_rounds": 1000,
+        "analyses": {
+          "pooled (validation + test)": {
+            "cats": 39,
+            "queries": 326,
+            "metrics": {
+              "mAP": {
+                "v1": 0.7799,
+                "seed42": 0.8116,
+                "gap": 0.0316,
+                "ci95": [
+                  0.0031,
+                  0.0626
+                ],
+                "seed42_ahead": 0.981
+              },
+              "top1": {
+                "v1": 0.9724,
+                "seed42": 0.9571,
+                "gap": -0.0153,
+                "ci95": [
+                  -0.0561,
+                  0.015
+                ],
+                "seed42_ahead": 0.189
+              },
+              "one_top1": {
+                "v1": 0.7301,
+                "seed42": 0.7638,
+                "gap": 0.0337,
+                "ci95": [
+                  -0.0274,
+                  0.0954
+                ],
+                "seed42_ahead": 0.863
+              },
+              "found": {
+                "v1": 0.6933,
+                "seed42": 0.7577,
+                "gap": 0.0644,
+                "ci95": [
+                  0.0,
+                  0.1356
+                ],
+                "seed42_ahead": 0.971
+              },
+              "one_ref_tpr_at_fpr_1pct": {
+                "v1": 0.6933,
+                "seed42": 0.7577,
+                "gap": 0.0644,
+                "ci95": [
+                  0.003,
+                  0.1287
+                ],
+                "seed42_ahead": 0.981
+              },
+              "pairwise_fpr_at_threshold": {
+                "v1": 0.0098,
+                "seed42": 0.0092,
+                "gap": -0.0005,
+                "ci95": [
+                  -0.0043,
+                  0.003
+                ],
+                "seed42_ahead": 0.387
+              }
+            }
+          },
+          "validation only": {
+            "cats": 19,
+            "queries": 158,
+            "metrics": {
+              "mAP": {
+                "v1": 0.7795,
+                "seed42": 0.8245,
+                "gap": 0.0449,
+                "ci95": [
+                  -0.0101,
+                  0.0969
+                ],
+                "seed42_ahead": 0.95
+              },
+              "top1": {
+                "v1": 0.9747,
+                "seed42": 0.9367,
+                "gap": -0.038,
+                "ci95": [
+                  -0.1208,
+                  0.0131
+                ],
+                "seed42_ahead": 0.089
+              },
+              "one_top1": {
+                "v1": 0.6962,
+                "seed42": 0.7468,
+                "gap": 0.0506,
+                "ci95": [
+                  -0.0118,
+                  0.1215
+                ],
+                "seed42_ahead": 0.932
+              },
+              "found": {
+                "v1": 0.6646,
+                "seed42": 0.8101,
+                "gap": 0.1456,
+                "ci95": [
+                  0.0602,
+                  0.2449
+                ],
+                "seed42_ahead": 1.0
+              },
+              "one_ref_tpr_at_fpr_1pct": {
+                "v1": 0.6709,
+                "seed42": 0.8101,
+                "gap": 0.1392,
+                "ci95": [
+                  0.0416,
+                  0.223
+                ],
+                "seed42_ahead": 1.0
+              },
+              "pairwise_fpr_at_threshold": {
+                "v1": 0.0083,
+                "seed42": 0.0099,
+                "gap": 0.0016,
+                "ci95": [
+                  -0.0025,
+                  0.0065
+                ],
+                "seed42_ahead": 0.709
+              }
+            }
+          },
+          "test only": {
+            "cats": 20,
+            "queries": 168,
+            "metrics": {
+              "mAP": {
+                "v1": 0.7803,
+                "seed42": 0.7994,
+                "gap": 0.0191,
+                "ci95": [
+                  -0.0151,
+                  0.0515
+                ],
+                "seed42_ahead": 0.867
+              },
+              "top1": {
+                "v1": 0.9702,
+                "seed42": 0.9762,
+                "gap": 0.006,
+                "ci95": [
+                  -0.0195,
+                  0.0335
+                ],
+                "seed42_ahead": 0.591
+              },
+              "one_top1": {
+                "v1": 0.7619,
+                "seed42": 0.7798,
+                "gap": 0.0179,
+                "ci95": [
+                  -0.0887,
+                  0.1203
+                ],
+                "seed42_ahead": 0.596
+              },
+              "found": {
+                "v1": 0.7202,
+                "seed42": 0.7083,
+                "gap": -0.0119,
+                "ci95": [
+                  -0.109,
+                  0.0737
+                ],
+                "seed42_ahead": 0.362
+              },
+              "one_ref_tpr_at_fpr_1pct": {
+                "v1": 0.7024,
+                "seed42": 0.7083,
+                "gap": 0.006,
+                "ci95": [
+                  -0.087,
+                  0.089
+                ],
+                "seed42_ahead": 0.542
+              },
+              "pairwise_fpr_at_threshold": {
+                "v1": 0.0111,
+                "seed42": 0.0086,
+                "gap": -0.0025,
+                "ci95": [
+                  -0.0087,
+                  0.0031
+                ],
+                "seed42_ahead": 0.212
+              }
+            }
+          },
+          "November-batch cats": {
+            "cats": 16,
+            "queries": 123,
+            "metrics": {
+              "mAP": {
+                "v1": 0.769,
+                "seed42": 0.8459,
+                "gap": 0.077,
+                "ci95": [
+                  0.0322,
+                  0.1218
+                ],
+                "seed42_ahead": 1.0
+              },
+              "top1": {
+                "v1": 0.9675,
+                "seed42": 0.9593,
+                "gap": -0.0081,
+                "ci95": [
+                  -0.0497,
+                  0.0257
+                ],
+                "seed42_ahead": 0.25
+              },
+              "one_top1": {
+                "v1": 0.748,
+                "seed42": 0.813,
+                "gap": 0.065,
+                "ci95": [
+                  0.0151,
+                  0.129
+                ],
+                "seed42_ahead": 0.992
+              },
+              "found": {
+                "v1": 0.7073,
+                "seed42": 0.8374,
+                "gap": 0.1301,
+                "ci95": [
+                  0.0267,
+                  0.2597
+                ],
+                "seed42_ahead": 0.992
+              },
+              "one_ref_tpr_at_fpr_1pct": {
+                "v1": 0.6992,
+                "seed42": 0.8293,
+                "gap": 0.1301,
+                "ci95": [
+                  0.0333,
+                  0.2319
+                ],
+                "seed42_ahead": 0.996
+              },
+              "pairwise_fpr_at_threshold": {
+                "v1": 0.0122,
+                "seed42": 0.0104,
+                "gap": -0.0018,
+                "ci95": [
+                  -0.0071,
+                  0.0039
+                ],
+                "seed42_ahead": 0.281
+              }
+            }
+          },
+          "original cats, same-day split": {
+            "cats": 19,
+            "queries": 168,
+            "metrics": {
+              "mAP": {
+                "v1": 0.8064,
+                "seed42": 0.8043,
+                "gap": -0.0021,
+                "ci95": [
+                  -0.0289,
+                  0.0222
+                ],
+                "seed42_ahead": 0.419
+              },
+              "top1": {
+                "v1": 0.9702,
+                "seed42": 0.9821,
+                "gap": 0.0119,
+                "ci95": [
+                  -0.0066,
+                  0.0361
+                ],
+                "seed42_ahead": 0.785
+              },
+              "one_top1": {
+                "v1": 0.7738,
+                "seed42": 0.744,
+                "gap": -0.0298,
+                "ci95": [
+                  -0.1086,
+                  0.0541
+                ],
+                "seed42_ahead": 0.239
+              },
+              "found": {
+                "v1": 0.744,
+                "seed42": 0.756,
+                "gap": 0.0119,
+                "ci95": [
+                  -0.0844,
+                  0.1
+                ],
+                "seed42_ahead": 0.592
+              },
+              "one_ref_tpr_at_fpr_1pct": {
+                "v1": 0.744,
+                "seed42": 0.756,
+                "gap": 0.0119,
+                "ci95": [
+                  -0.0855,
+                  0.1105
+                ],
+                "seed42_ahead": 0.565
+              },
+              "pairwise_fpr_at_threshold": {
+                "v1": 0.0093,
+                "seed42": 0.0099,
+                "gap": 0.0006,
+                "ci95": [
+                  -0.0056,
+                  0.0064
+                ],
+                "seed42_ahead": 0.57
+              }
+            }
+          },
+          "different-day (cross_session)": {
+            "cats": 4,
+            "queries": 35,
+            "metrics": {
+              "mAP": {
+                "v1": 0.6914,
+                "seed42": 0.7259,
+                "gap": 0.0345,
+                "ci95": [
+                  -0.1486,
+                  0.1377
+                ],
+                "seed42_ahead": 0.722
+              },
+              "top1": {
+                "v1": 1.0,
+                "seed42": 0.8286,
+                "gap": -0.1714,
+                "ci95": [
+                  -0.5,
+                  0.0
+                ],
+                "seed42_ahead": 0.0
+              },
+              "one_top1": {
+                "v1": 0.4571,
+                "seed42": 0.6857,
+                "gap": 0.2286,
+                "ci95": [
+                  -0.0714,
+                  0.4286
+                ],
+                "seed42_ahead": 0.925
+              },
+              "found": {
+                "v1": 0.4,
+                "seed42": 0.4857,
+                "gap": 0.0857,
+                "ci95": [
+                  0.0,
+                  0.1429
+                ],
+                "seed42_ahead": 0.939
+              },
+              "one_ref_tpr_at_fpr_1pct": {
+                "v1": 0.4286,
+                "seed42": 0.6571,
+                "gap": 0.2286,
+                "ci95": [
+                  0.0,
+                  0.4702
+                ],
+                "seed42_ahead": 0.939
+              },
+              "pairwise_fpr_at_threshold": {
+                "v1": 0.0038,
+                "seed42": 0.0021,
+                "gap": -0.0017,
+                "ci95": [
+                  -0.0057,
+                  0.0007
+                ],
+                "seed42_ahead": 0.063
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "stage": "stage3 only (no Hello Street Cat pre-training)",
+    "best_epoch": 30,
+    "loss": "ArcFace s=30 m=0.3",
+    "backbone_lr": 3e-05,
+    "trainable_depth": 4,
+    "train_photos": 1629,
+    "train_cats": 81,
+    "seed": 42
+  },
+  "experimental": true,
+  "created_utc": "2026-11-11T11:07:09+00:00",
+  "bundle_sha256": "2b2c5847e7cea1f1e824116dde0d72a14947deaea06db74d6ddf7aa18ce6111d"
+}

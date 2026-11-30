@@ -1,0 +1,200 @@
+{
+  "model": "dinov2-vits14-arcface-pawsadaan-v1 (runs/data2_v1_reference)",
+  "threshold": 0.5165491104125977,
+  "threshold_source": "deployed v1 bundle (old validation)",
+  "test_at_threshold": {
+    "threshold": 0.5165491104125977,
+    "true_positive": 121,
+    "false_positive": 127,
+    "true_negative": 11297,
+    "false_negative": 47,
+    "recall": 0.7202,
+    "false_positive_rate": 0.01112,
+    "precision": 0.4879,
+    "report_catch_rate": 0.7202,
+    "report_false_alarm_rate": 0.4048,
+    "other_cats_per_report": 68
+  },
+  "test_metrics": {
+    "all": {
+      "queries": 168,
+      "query_cats": 20,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.9702,
+      "top1_ci95": [
+        0.9261,
+        1.0
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.7803,
+      "mAP_ci95": [
+        0.7133,
+        0.8483
+      ],
+      "verification": {
+        "roc_auc": 0.9718,
+        "positive_pairs": 1559,
+        "negative_pairs": 84625,
+        "tpr_at_fpr_0.01": 0.6312,
+        "threshold_at_fpr_0.01": 0.5064,
+        "tpr_at_fpr_0.001": 0.4221,
+        "threshold_at_fpr_0.001": 0.6181
+      },
+      "single_reference": {
+        "queries": 168,
+        "query_cats": 20,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.7619,
+        "top1_ci95": [
+          0.6353,
+          0.8854
+        ],
+        "top5": 0.875,
+        "top5_ci95": [
+          0.7678,
+          0.9643
+        ],
+        "mAP": 0.8212,
+        "mAP_ci95": [
+          0.7122,
+          0.9199
+        ],
+        "verification": {
+          "roc_auc": 0.9696,
+          "positive_pairs": 168,
+          "negative_pairs": 11424,
+          "tpr_at_fpr_0.01": 0.7024,
+          "threshold_at_fpr_0.01": 0.5223,
+          "tpr_at_fpr_0.001": 0.494,
+          "threshold_at_fpr_0.001": 0.6254
+        }
+      }
+    },
+    "cross_session": {
+      "queries": 20,
+      "query_cats": 2,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 1.0,
+      "top1_ci95": [
+        1.0,
+        1.0
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.8486,
+      "mAP_ci95": [
+        0.8284,
+        0.896
+      ],
+      "verification": {
+        "roc_auc": 0.9694,
+        "positive_pairs": 218,
+        "negative_pairs": 10042,
+        "tpr_at_fpr_0.01": 0.6697,
+        "threshold_at_fpr_0.01": 0.4251,
+        "tpr_at_fpr_0.001": 0.3211,
+        "threshold_at_fpr_0.001": 0.5838
+      },
+      "single_reference": {
+        "queries": 20,
+        "query_cats": 2,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.7,
+        "top1_ci95": [
+          0.5714,
+          1.0
+        ],
+        "top5": 0.85,
+        "top5_ci95": [
+          0.7857,
+          1.0
+        ],
+        "mAP": 0.7597,
+        "mAP_ci95": [
+          0.6567,
+          1.0
+        ],
+        "verification": {
+          "roc_auc": 0.9631,
+          "positive_pairs": 20,
+          "negative_pairs": 1360,
+          "tpr_at_fpr_0.01": 0.65,
+          "threshold_at_fpr_0.01": 0.4063,
+          "tpr_at_fpr_0.001": 0.55,
+          "threshold_at_fpr_0.001": 0.5395
+        }
+      }
+    },
+    "session_unknown": {
+      "queries": 148,
+      "query_cats": 18,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.9662,
+      "top1_ci95": [
+        0.9178,
+        1.0
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.7711,
+      "mAP_ci95": [
+        0.6965,
+        0.8438
+      ],
+      "verification": {
+        "roc_auc": 0.973,
+        "positive_pairs": 1341,
+        "negative_pairs": 74583,
+        "tpr_at_fpr_0.01": 0.654,
+        "threshold_at_fpr_0.01": 0.5116,
+        "tpr_at_fpr_0.001": 0.4348,
+        "threshold_at_fpr_0.001": 0.6244
+      },
+      "single_reference": {
+        "queries": 148,
+        "query_cats": 18,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.7703,
+        "top1_ci95": [
+          0.6166,
+          0.8976
+        ],
+        "top5": 0.8784,
+        "top5_ci95": [
+          0.7481,
+          0.971
+        ],
+        "mAP": 0.8295,
+        "mAP_ci95": [
+          0.7017,
+          0.9294
+        ],
+        "verification": {
+          "roc_auc": 0.9721,
+          "positive_pairs": 148,
+          "negative_pairs": 10064,
+          "tpr_at_fpr_0.01": 0.7162,
+          "threshold_at_fpr_0.01": 0.5317,
+          "tpr_at_fpr_0.001": 0.5135,
+          "threshold_at_fpr_0.001": 0.645
+        }
+      }
+    }
+  }
+}

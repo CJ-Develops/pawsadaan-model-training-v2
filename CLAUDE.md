@@ -12,10 +12,12 @@ state, and what to do next.
 | Folder | Role |
 |---|---|
 | `pawsadaan-model-training-v2/` | **this repo** — new training + evaluation |
-| `pawsadaan-model-training/` | OLD workspace (ResNet50, v1 data, not in git). Archive only: do not modify or delete until the new model is deployed — the service's current weights came from its `checkpoints/`. |
-| `pawsadaan-ai-service/` | FastAPI service that loads the deployed model (`ensemble_model.py`, `model_loader.py`, `weights/*.pt` + `*.json`) |
-| `pawsadaan-backend/` | Django app; stores embeddings. Embedding dimension is a contract with it (see `PawSaDaan_Model_Training_Setup.md` in the Source Folder). |
-| `PawSaDaan Source Folder/` | Raw + collated photos. Dataset in use: `PawSaDaan AI Training Collated v2`. Also holds `hellostreetcat/`. Older `PawSaDaan AI Training Collated` (v1) is superseded. |
+| `pawsadaan-ai-service-v2/` | FastAPI similarity service. `model_loader.py` loads DINOv2 v1 from `weights/` and **hardcodes `BUNDLE_SHA256`** (update it for a new export). Live on **Azure Container Apps** (`pawsadaan-ai.purplesea-0a13ae08.eastasia.azurecontainerapps.io`, `/health` is public); verified 2026-11-11 it serves DINOv2 v1 (sha `3bde378a…`). Its `render.yaml` is a Render config, and the deployed `/health` service name differs from local `main.py`, so confirm which source Azure builds from before redeploying. |
+| `pawsadaan-backend/`, `pawsadaan-render/` | Django app; stores embeddings. Embedding dimension is a contract with it. Its `EXACT_PHOTO_SIMILARITY = 0.98` duplicate cutoff was measured on DINOv2 v1 — recalibrate when the model changes. |
+| `PawSaDaan Source Folder/` | Raw + collated photos. Dataset in use: `PawSaDaan AI Training Collated v2`. `hellostreetcat/` was deleted (Stage 2 unused). |
+
+The old `pawsadaan-model-training/` (ResNet50) and `pawsadaan-ai-service/` folders were deleted by
+the user after DINOv2 v1 was deployed; mentions of them below are historical.
 
 ## Why retrain (decided with the user, 2026-09-23 to 09-25)
 
@@ -159,7 +161,154 @@ promised 1% FPR on new cats (2.2%). This supersedes the "cannot be scored fairly
 threshold 0.389 vs 0.655 (pairwise FPR 0.69% vs 0.74%), cross-session top-1 0.45 vs 1.00.
 Paired CIs (DINOv2 − ResNet50): mAP [+0.13, +0.38], top-1 [+0.05, +0.29], TPR@1% [+0.12, +0.35].
 
-## Data facts (from the frozen manifests)
+## Data update — November 2026 batch, re-frozen 2026-11-11 (all results above use the OLD manifests)
+
+- User supplied `Pictures/NOV CAT PICS` (56 folders, 1,142 photos, mostly Messenger/Facebook
+  downloads without EXIF dates). Audit found same-cat folders under different names (identical
+  photos); the user resolved them (Oris/Hazel removed; Guardo→Rosalie, KIRO+Jolee→Elle,
+  Clara→Westie, Allie→Xue). No overlap with existing cats or photos.
+- `03_TRAINING_PREPARATION/add_batch_2026-11-11.py` copied 957 unique photos (dropped 129
+  exact/near copies, cosine > 0.98 with v1) → 44 primary cats (926 photos) + 5 limited decoys
+  (Elio, Fox, Nigel, Perri, Thea; < 8 photos). Provenance: `batch_2026-11-11_provenance.csv`.
+  Pre-batch manifests + `identity_splits.csv` backed up in `manifests_v4_before_nov_batch/`.
+- Split (user chose option A): new cats 28 train / 8 validation / 8 test; existing cats keep
+  their split. Now train 81 cats / 1,629 photos, validation 19 / 318, test 20 / 330,
+  decoys 49 / 352. Cross-session still only Dolly, Snow (val), Kring, Tyler (test).
+- The 2026-09-29 upstream identity correction is now in: `missing_identity_03` (was validation)
+  = Magnolia (train), so **v1's validation numbers and threshold were slightly optimistic**;
+  v1's test numbers are unaffected. Tokyo/Nyx shared photo set aside.
+- `create_split_manifests.py` keeps the old HSC manifest when `hellostreetcat/` is missing;
+  `freeze_manifests.py` skips HSC image verification in that case.
+- New runs/results use the `data2_` prefix so old result files are not overwritten
+  (`runs/data2_stage3.sh`; `data2_v1_reference` = v1 checkpoint re-scored on new validation).
+
+Validation results on the new data (19 cats, 158 queries, + 49 decoy cats), v1 recipe unchanged:
+
+| model | mAP | top-1 | TPR@FPR1% | AUC | 1-ref top-1 | 1-ref TPR@1% | best epoch |
+|---|---|---|---|---|---|---|---|
+| v1 (deployed, re-scored) | 0.779 | 0.975 | 0.709 | 0.982 | 0.696 | 0.671 | — |
+| data2 seed 42 | 0.825 | 0.937 | **0.798** | 0.978 | 0.747 | **0.810** | 30/30 |
+| data2 seed 1 | **0.835** | **0.981** | 0.744 | 0.982 | **0.797** | 0.747 | 14/30 |
+
+Paired cat-bootstrap vs v1 (`results/compare_*data2*`): seed 1 mAP +0.056 [+0.021, +0.095],
+top-1 tie, TPR@1% +0.035 [−0.009, +0.098]; seed 42 mAP +0.045 [−0.010, +0.097], top-1 −0.038
+[−0.121, +0.013], TPR@1% +0.089 [+0.012, +0.155], 1-ref TPR@1% +0.139 [+0.042, +0.223].
+Both seeds beat v1 on mAP (~3× the seed noise). Seed 42's top-1 drop is the 15 cross-session
+queries (Dolly, Snow): 0.60 vs 1.00. By the pre-set rule (validation mAP) seed 1 is the export
+candidate; the user picks before the one-time test run (only one checkpoint may be tested).
+
+**v2 test result (2026-11-11, user chose seed 1; TEST SPLIT USED for v2 and for v1 re-score):**
+`exports/dinov2-vits14-arcface-pawsadaan-v2.pt` (sha `57e99154…`), threshold 0.4906 (validation).
+On the new test split (20 cats, 168 queries, 49 decoys) v2 does **not** beat v1:
+
+| test, new split | mAP | top-1 | TPR@1% | 1-ref TPR@1% | recall @ own thr | pairwise FPR | reports falsely flagged |
+|---|---|---|---|---|---|---|---|
+| v1 (deployed, thr 0.5165) | 0.780 | 0.970 | 0.631 | 0.702 | 0.720 | 1.11% | 40.5% |
+| v2 seed 1 (thr 0.4906) | 0.761 | 0.941 | 0.650 | 0.696 | 0.631 | 0.59% | 24.4% |
+
+Paired (v2 − v1): mAP −0.019 [−0.060, +0.015], top-1 −0.030 [−0.078, +0.013], TPR@1% +0.019
+[−0.069, +0.090] → a tie / slightly worse. Diagnostic breakdown (`runs/data2_test_breakdown.py`,
+nothing selected from it): original 12 test cats mAP 0.776 → 0.730 (worse), November 8 test cats
+0.789 → 0.824 (better). Reading: the validation gain was partly selection optimism; the November
+batch (Messenger photos, many same-session bursts) shifted the model toward that photo style.
+**Decision pending with the user; recommended: do not deploy v2, keep v1.** Don't try more
+variants against this test split — judge on validation; the test split is now used.
+
+**Seed 42 on test — EXPLORATORY (user asked after seeing seed 1's test result, so it is selected
+on test; `results/exploratory_test_data2_dinov2_lr3e-05_seed42.json`, nothing exported):**
+val threshold 0.4700; test mAP 0.799, top-1 0.976, TPR@1% 0.705, 1-ref TPR@1% 0.708; at threshold
+recall 0.708, pairwise FPR 0.86%, reports falsely flagged 41.7%. Cross-session (Kring, Tyler,
+20 q): mAP 0.949, 1-ref top-1 1.00 (v1 0.849 / 0.70). Paired vs v1: mAP +0.019 [−0.015, +0.051],
+TPR@1% +0.074 [−0.018, +0.157], all CIs include 0. Seed 42 − seed 1 on test: mAP +0.039
+[+0.000, +0.076] → **seed-to-seed variance (~0.04 test mAP) is as large as the v1→v2 effect.**
+A seed-42 deployment would need confirmation on fresh, unused cats first.
+
+**Pooled evidence, seed 42 vs v1 (`runs/data2_pooled_seed42_vs_v1.py`,
+`results/pooled_val_test_v1_vs_seed42.json`; both splits already used → supporting evidence only).**
+Each model at its own threshold, one reference per cat; seed42 − v1 [95% CI]:
+pooled 39 cats: mAP +0.032 [+0.003, +0.063], found +0.064 [+0.000, +0.136] (0.693 → 0.758),
+1-ref TPR@1% +0.064 [+0.003, +0.129], pairwise FPR equal (~1%), top-1 −0.015 [−0.056, +0.015].
+Validation-only gains are large (epoch picked there → optimistic); test-only is a tie.
+November cats (16): mAP +0.077 [+0.032, +0.122], found +0.130 — the gain lives here. Original
+cats (19): tie on everything (no loss, unlike seed 1). Different-day (4 cats, 35 q): 1-ref top-1
+0.46 → 0.69, but full-gallery top-1 1.00 → 0.83 (Dolly/Snow); too few cats to conclude.
+Reading: modest, probably real gain in the app's one-reference matching, no group clearly worse.
+
+**Biggest lever found: more reference photos per cat (`runs/data2_levers.py`, validation only).**
+Cat score = best of its first k gallery photos; threshold re-set per variant at cat-level FPR ≤ 1%.
+Recall@1% / top-1, all 158 val queries: v1 k=1 0.671/0.696 → k=3 0.886/0.886 → k=5 0.886/0.930;
+seed 42 k=1 0.810/0.747 → k=3 0.924/0.873 → k=5 0.962/0.886. Different-day only (Dolly, Snow,
+15 q): v1 k=1 0.20/0.13 → k=3 0.73/0.60 → k=5 0.80/0.87. Flip TTA and a seed-1+seed-42 ensemble
+gave ~nothing. → The app's one-photo-per-CatProfile design costs far more accuracy than the model
+does; multi-reference matching needs a backend change + a threshold calibrated for k.
+
+**Multi-photo matching tested (2026-11-11, `runs/data2_multiref_test.py`,
+`results/final_test_multiref_k5.json`).** User chose option C (admin uploads + confirmed
+sightings) and up to 5 photos per cat (min 3), fixed before the run. Thresholds from validation
+(cat-level false-match ≤ 1%, best of up to 5 photos): **v1 0.5693, seed 42 0.5357**. Test, once
+(20 cats, 168 q, 69 gallery cats):
+
+| setup | matches found | right cat first | false-match rate | different-day found / first |
+|---|---|---|---|---|
+| today: v1, 1 photo, 0.5165 | 0.720 | 0.762 | 1.11% | 0.55 / 0.70 |
+| v1, ≤ 5 photos (clean) | 0.881 (+0.161 [+0.079, +0.246]) | 0.952 (+0.190 [+0.088, +0.308]) | 1.09% | 0.55 / 1.00 |
+| seed 42, ≤ 5 photos (exploratory) | 0.887 (+0.167 [+0.077, +0.251]) | 0.946 (+0.185 [+0.078, +0.314]) | 0.83% | 0.85 / 1.00 |
+
+Success target (≥ 85% found at ~1% false matches) met. Reports with some wrong cat above the
+threshold stay ~40% (advisory candidate list). Different-day = Kring, Tyler only. Plan: backend
+multi-photo change in `pawsadaan-backend` + seed 42 deployed together, one re-embed.
+
+**v2 = seed 42, exported 2026-11-11** (user decision: deploy with multi-photo matching):
+`exports/dinov2-vits14-arcface-pawsadaan-v2.pt` sha `2b2c5847e7cea1f1…`, model_version
+`dinov2-vits14-arcface-pawsadaan-v2-2b2c5847e7cea1f1`, match_threshold (1 photo vs 1 photo)
+0.4699667692184448, `profile_match.threshold` (best of ≤ 5 photos) 0.5356748104095459. Exported
+with `calibrate_and_export.py --export-with-recorded-test` (no new test run; embeds the
+exploratory/multiref/pooled result files). Seed 1's export moved to `exports/not_deployed/`.
+- **Azure facts:** container app `pawsadaan-ai` (rg `pawsadaan-ai-rg`, 1 CPU / 2 GiB) runs image
+  `cac846fd5e98acr.azurecr.io/pawsadaan-ai:dinov2-v1`, pushed from this PC 2026-09-30 (local tag
+  `pawsadaan-ai:local`). Its code is the OLD deleted `pawsadaan-ai-service` (generic loader, no
+  hardcoded sha; `MODEL_WEIGHTS_PATH` set in the image), NOT `pawsadaan-ai-service-v2`.
+  `deploy/Dockerfile.azure-v2` builds `:dinov2-v2` FROM that image + v2 weights (code unchanged;
+  rollback = v1 tag). Local test passed (`deploy/check_service.py`: health contract + /embed
+  cosine 1.000000 vs bundle on 12 photos).
+- **Exact-copy cutoff (backend `EXACT_PHOTO_SIMILARITY` 0.98):** `deploy/exact_copy_cutoff.py`,
+  318 val photos, copies = JPEG q95/85/70, 75%/50% resize, PNG. At 0.98: v1 misses 16 copies,
+  blocks 6 distinct pairs; v2 misses 10, blocks 6 (those pairs ≥ 0.9975 are burst near-copies).
+  v2 is at least as good → **keep 0.98**.
+
+**Backend multi-photo change (2026-11-11, `pawsadaan-backend` branch `feature/multi-photo-matching`,
+NOT committed — the user commits):** `cats.CatPhoto` (+ migration `cats.0007_cat_extra_photos`,
+must be applied to TiDB at deploy), best-photo scoring in `sightings/ai.py` (`find_matches`,
+`preview_sighting_duplicates`), new setting `AI_PROFILE_MATCH_THRESHOLD`, admin upload/remove on
+the cat profile, "This is <cat>" (`sightings:confirm_cat`) + `cats:photo_replace` (user chose:
+admin picks which photo to replace), both embedding commands cover extra photos. Docs in the
+backend's `sightings/README.md` + `AGENTS.md`; tests `sightings/test_multi_photo.py`.
+Deploy order: push `:dinov2-v2` image → update container app → backend deploy + migrate +
+settings (`AI_MODEL_VERSION`, `AI_MATCH_THRESHOLD`, `AI_PROFILE_MATCH_THRESHOLD`) →
+`migrate_cat_embeddings --apply --backup-path …` → admins add photos.
+
+**False-alarm problem found in user testing (2026-11-12; local service was still v1, thr 0.5165).**
+Volunteers saw clearly different cats flagged. Cause: thresholds are calibrated per PAIR (1% of
+wrong pairs), but one photo is compared with ~50 reports and every cat, so a wrong match is shown
+for most photos of a cat not in the system. `deploy/alarm_rate.py`, `deploy/dialog_rule.py`
+(validation; test as check): wrong match shown for a NEW cat — profile check v1 @0.5165 65%,
+v2 @0.5357 41%; report check v1 @0.5165 27%, v2 @0.4700 32%. Thresholds for ≤ 10% wrong (val):
+v2 profile 0.715 (correct top match 65% val / 58% test when the cat has photos), v2 report 0.575
+(60% / 54%); v1 profile 0.69 (75% / 71%), v1 report 0.595 (51% / 51%). A margin rule (top − 2nd)
+barely helped. At low false-alarm targets v1 and v2 are close on the profile check — don't claim
+v2 wins there. Levers proposed to the user: per-report threshold calibration, location filter
+(compare only with nearby reports/colonies — fewer candidates → fewer false alarms), softer wording.
+
+**Confirmation plan (agreed with the user 2026-11-11; rule fixed BEFORE seeing any confirmation
+data):** user collects a new batch of ~10–15 never-used cats, each photographed on ≥ 2 different
+days (original camera files, kept OUTSIDE the dataset — never trained on). Protocol: earlier day =
+gallery (one reference per cat, as in the app), later day = queries; gallery also holds the 49
+decoys + all validation/test cats. Score v1 (thr 0.5165) and seed 42 (thr 0.4700, from
+validation) **once**, nothing tuned. **Deploy seed 42 only if** its different-day mAP and its
+one-reference recall at its threshold are both ≥ v1's, and its pairwise FPR at threshold is
+≤ 1.5%. Otherwise keep v1. Report the paired CIs either way.
+
+## Data facts (from the manifests frozen 2026-09-25; see the November update above for counts)
 
 - `stage2_rows(split)`: HSC rows with `include=1`. Train 1885 imgs/38 cats, val 248/8, test 618/8.
   HSC val/test rows carry `eval_role` gallery (front view) / query (top view).
@@ -174,6 +323,13 @@ Paired CIs (DINOv2 − ResNet50): mAP [+0.13, +0.38], top-1 [+0.05, +0.29], TPR@
   AI service: resize 232 → center crop 224, ImageNet mean/std, EXIF transpose.
 
 ## Next steps
+
+**Current (2026-11-11): v2 retrain on the November data.** `runs/data2_stage3.sh` → compare
+`data2_dinov2_*` against `data2_v1_reference` on the new validation (≥ 2 seeds). If v2 wins:
+`calibrate_and_export.py` (new threshold, test once on the 20 new-split test cats, also score v1
+on that test set for a paired comparison), export as `dinov2-vits14-arcface-pawsadaan-v2`, then
+deploy (weights + `BUNDLE_SHA256` + Azure redeploy + backend `AI_MODEL_VERSION` + re-embed +
+recalibrate the 0.98 duplicate cutoff). The list below is the original plan (mostly done).
 
 1. **(User, optional but recommended)** photograph the 24 validation/test cats on a new day,
    re-run upstream `create_split_manifests.py`, then `python freeze_manifests.py --force`.

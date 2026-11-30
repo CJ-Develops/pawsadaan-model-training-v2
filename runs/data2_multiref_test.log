@@ -1,0 +1,17 @@
+TEST (once): 168 query photos, 20 cats, vs 69 gallery cats (incl. decoys)
+
+today: v1, 1 photo  (threshold 0.5165)
+  matches found 0.720 [0.5833, 0.851]  right cat first 0.762 [0.6353, 0.8854]  false-match rate 0.0111  reports with a wrong cat flagged 0.405
+  different-day only: found 0.550  right cat first 0.700
+
+v1, up to 5 photos  (threshold 0.5693)
+  matches found 0.881 [0.7701, 0.9822]  right cat first 0.952 [0.9053, 0.989]  false-match rate 0.0109  reports with a wrong cat flagged 0.393
+  different-day only: found 0.550  right cat first 1.000
+  vs today: {'found': {'gap': 0.1607, 'ci95': [0.0786, 0.2455]}, 'top1': {'gap': 0.1905, 'ci95': [0.0878, 0.3077]}}
+
+seed42, up to 5 photos  (threshold 0.5357)
+  matches found 0.887 [0.7974, 0.9683]  right cat first 0.946 [0.9021, 0.9836]  false-match rate 0.0083  reports with a wrong cat flagged 0.411
+  different-day only: found 0.850  right cat first 1.000
+  vs today: {'found': {'gap': 0.1667, 'ci95': [0.0769, 0.2514]}, 'top1': {'gap': 0.1845, 'ci95': [0.0781, 0.3141]}}
+
+-> results\final_test_multiref_k5.json

@@ -1,0 +1,214 @@
+{
+  "model": "data2_dinov2_lr3e-05_seed42",
+  "status": "exploratory",
+  "note": "EXPLORATORY: score data2 seed 42 on the test split AFTER seed 1's test result was seen.\n\nRequested by the user on 2026-11-11. Because this run is chosen after looking at test results,\nits test numbers are not an unbiased final score: if seed 42 is picked because it does better\nhere, that choice is tuned on test and needs confirmation on new cats. Threshold is still set on\nvalidation only (same rule as calibrate_and_export.py). Nothing is exported.\nWrites results/exploratory_test_data2_dinov2_lr3e-05_seed42.json.",
+  "threshold": 0.4699667692184448,
+  "validation_at_threshold": {
+    "threshold": 0.4699667692184448,
+    "true_positive": 128,
+    "false_positive": 105,
+    "true_negative": 10481,
+    "false_negative": 30,
+    "recall": 0.8101,
+    "false_positive_rate": 0.00992,
+    "precision": 0.5494,
+    "report_catch_rate": 0.8101,
+    "report_false_alarm_rate": 0.4177,
+    "other_cats_per_report": 67
+  },
+  "test_at_threshold": {
+    "threshold": 0.4699667692184448,
+    "true_positive": 119,
+    "false_positive": 98,
+    "true_negative": 11326,
+    "false_negative": 49,
+    "recall": 0.7083,
+    "false_positive_rate": 0.00858,
+    "precision": 0.5484,
+    "report_catch_rate": 0.7083,
+    "report_false_alarm_rate": 0.4167,
+    "other_cats_per_report": 68
+  },
+  "test_metrics": {
+    "all": {
+      "queries": 168,
+      "query_cats": 20,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.9762,
+      "top1_ci95": [
+        0.9435,
+        1.0
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.7994,
+      "mAP_ci95": [
+        0.7185,
+        0.8821
+      ],
+      "verification": {
+        "roc_auc": 0.976,
+        "positive_pairs": 1559,
+        "negative_pairs": 84625,
+        "tpr_at_fpr_0.01": 0.7049,
+        "threshold_at_fpr_0.01": 0.462,
+        "tpr_at_fpr_0.001": 0.4759,
+        "threshold_at_fpr_0.001": 0.6017
+      },
+      "single_reference": {
+        "queries": 168,
+        "query_cats": 20,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.7798,
+        "top1_ci95": [
+          0.6185,
+          0.9272
+        ],
+        "top5": 0.9107,
+        "top5_ci95": [
+          0.7916,
+          0.9883
+        ],
+        "mAP": 0.8385,
+        "mAP_ci95": [
+          0.7048,
+          0.9508
+        ],
+        "verification": {
+          "roc_auc": 0.9747,
+          "positive_pairs": 168,
+          "negative_pairs": 11424,
+          "tpr_at_fpr_0.01": 0.7083,
+          "threshold_at_fpr_0.01": 0.4729,
+          "tpr_at_fpr_0.001": 0.6012,
+          "threshold_at_fpr_0.001": 0.5636
+        }
+      }
+    },
+    "cross_session": {
+      "queries": 20,
+      "query_cats": 2,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 1.0,
+      "top1_ci95": [
+        1.0,
+        1.0
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.9488,
+      "mAP_ci95": [
+        0.9352,
+        0.9805
+      ],
+      "verification": {
+        "roc_auc": 0.9947,
+        "positive_pairs": 218,
+        "negative_pairs": 10042,
+        "tpr_at_fpr_0.01": 0.867,
+        "threshold_at_fpr_0.01": 0.3951,
+        "tpr_at_fpr_0.001": 0.6055,
+        "threshold_at_fpr_0.001": 0.5198
+      },
+      "single_reference": {
+        "queries": 20,
+        "query_cats": 2,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 1.0,
+        "top1_ci95": [
+          1.0,
+          1.0
+        ],
+        "top5": 1.0,
+        "top5_ci95": [
+          1.0,
+          1.0
+        ],
+        "mAP": 1.0,
+        "mAP_ci95": [
+          1.0,
+          1.0
+        ],
+        "verification": {
+          "roc_auc": 0.9977,
+          "positive_pairs": 20,
+          "negative_pairs": 1360,
+          "tpr_at_fpr_0.01": 0.95,
+          "threshold_at_fpr_0.01": 0.3671,
+          "tpr_at_fpr_0.001": 0.6,
+          "threshold_at_fpr_0.001": 0.5295
+        }
+      }
+    },
+    "session_unknown": {
+      "queries": 148,
+      "query_cats": 18,
+      "gallery_photos": 513,
+      "gallery_cats": 69,
+      "top1": 0.973,
+      "top1_ci95": [
+        0.9398,
+        1.0
+      ],
+      "top5": 1.0,
+      "top5_ci95": [
+        1.0,
+        1.0
+      ],
+      "mAP": 0.7793,
+      "mAP_ci95": [
+        0.6988,
+        0.863
+      ],
+      "verification": {
+        "roc_auc": 0.973,
+        "positive_pairs": 1341,
+        "negative_pairs": 74583,
+        "tpr_at_fpr_0.01": 0.689,
+        "threshold_at_fpr_0.01": 0.4687,
+        "tpr_at_fpr_0.001": 0.4832,
+        "threshold_at_fpr_0.001": 0.6078
+      },
+      "single_reference": {
+        "queries": 148,
+        "query_cats": 18,
+        "gallery_photos": 69,
+        "gallery_cats": 69,
+        "top1": 0.75,
+        "top1_ci95": [
+          0.5782,
+          0.9111
+        ],
+        "top5": 0.8986,
+        "top5_ci95": [
+          0.7555,
+          0.9859
+        ],
+        "mAP": 0.8167,
+        "mAP_ci95": [
+          0.6711,
+          0.9396
+        ],
+        "verification": {
+          "roc_auc": 0.9712,
+          "positive_pairs": 148,
+          "negative_pairs": 10064,
+          "tpr_at_fpr_0.01": 0.7162,
+          "threshold_at_fpr_0.01": 0.4729,
+          "tpr_at_fpr_0.001": 0.6014,
+          "threshold_at_fpr_0.001": 0.5738
+        }
+      }
+    }
+  }
+}

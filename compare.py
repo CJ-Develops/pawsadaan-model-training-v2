@@ -46,13 +46,18 @@ def main() -> None:
     parser.add_argument("a", help="baseline name or checkpoint path (reference)")
     parser.add_argument("b", help="baseline name or checkpoint path (challenger)")
     parser.add_argument("--dataset", default="pawsadaan", choices=("pawsadaan", "hsc"))
+    parser.add_argument("--split", default="validation", choices=("validation", "test"))
+    parser.add_argument("--allow-test", action="store_true",
+                        help="required for --split test; only for models that are already locked")
     args = parser.parse_args()
+    if args.split == "test" and not args.allow_test:
+        parser.error("the test split is for the final report only; pass --allow-test")
     for spec in (args.a, args.b):
         if spec not in BASELINES and not Path(spec).is_file():
             parser.error(f"not a baseline name or checkpoint file: {spec}")
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    evaluator = Evaluator(args.dataset, "validation")
+    evaluator = Evaluator(args.dataset, args.split)
     sims = {}
     for spec in (args.a, args.b):
         model = load_model(spec).to(device)
@@ -79,7 +84,7 @@ def main() -> None:
 
     a_name, b_name = model_label(args.a), model_label(args.b)
     result = {}
-    print(f"B - A on {args.dataset} validation, {len(cats)} query cats, "
+    print(f"B - A on {args.dataset} {args.split}, {len(cats)} query cats, "
           f"{BOOTSTRAP_ROUNDS} paired cat resamples\n  A = {a_name}\n  B = {b_name}")
     print(f"{'metric':<34}{'A':>8}{'B':>8}{'B-A':>8}{'95% CI':>20}{'P(B>A)':>8}")
     for name, values in gaps.items():
@@ -92,8 +97,8 @@ def main() -> None:
         print(f"{name:<34}{r['a']:>8.3f}{r['b']:>8.3f}{r['gap']:>+8.3f}"
               f"{f'[{low:+.3f}, {high:+.3f}]':>20}{r['b_ahead_fraction']:>8.2f}")
 
-    path = RESULTS_DIR / f"compare_{args.dataset}_validation_{a_name}_vs_{b_name}.json"
-    path.write_text(json.dumps(dict(a=a_name, b=b_name, dataset=args.dataset, split="validation",
+    path = RESULTS_DIR / f"compare_{args.dataset}_{args.split}_{a_name}_vs_{b_name}.json"
+    path.write_text(json.dumps(dict(a=a_name, b=b_name, dataset=args.dataset, split=args.split,
                                     query_cats=len(cats), bootstrap_rounds=BOOTSTRAP_ROUNDS,
                                     metrics=result), indent=2) + "\n", encoding="utf-8")
     print(f"-> {path.relative_to(RESULTS_DIR.parent)}")
